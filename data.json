@@ -24,6 +24,13 @@
  "items": [
   {
    "c": "hair product",
+   "n": "keratin gold",
+   "w": 80,
+   "r": 9,
+   "t": ""
+  },
+  {
+   "c": "hair product",
    "n": "cream silk (keratin: gold pink)",
    "w": 78,
    "r": 9,

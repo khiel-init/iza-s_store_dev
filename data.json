@@ -23,6 +23,13 @@
  ],
  "items": [
   {
+   "c": "Toothpaste",
+   "n": "colgate (white green violet black)",
+   "w": 110,
+   "r": 15,
+   "t": ""
+  },
+  {
    "c": "hair product",
    "n": "keratin gold",
    "w": 80,

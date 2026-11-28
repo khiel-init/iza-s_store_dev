@@ -1,0 +1,1078 @@
+{
+ "cats": [
+  "Kape",
+  "Gatas at Choco Drinks",
+  "Biscuits",
+  "Tinapay at Snacks",
+  "Sangkap at Grocery",
+  "Softdrinks",
+  "Plastic Cups (Fiesta)",
+  "Plastic Packaging",
+  "Shampoo",
+  "Conditioner",
+  "Toothpaste",
+  "Sabon",
+  "Candy",
+  "Noodles",
+  "Panlaba"
+ ],
+ "items": [
+  {
+   "c": "Kape",
+   "n": "Greatest Choco",
+   "w": 127,
+   "r": 18,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Greatest Granules 20g",
+   "w": 27,
+   "r": 30,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Greatest Premium Stick",
+   "w": 104,
+   "r": 5,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Greatest Premium 20g",
+   "w": 29,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Greatest White",
+   "w": 127,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Kopiko Black",
+   "w": 129,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Kopiko Blanca",
+   "w": 129,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Kopiko Brown",
+   "w": 129,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Nescafe 20g",
+   "w": 29,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Nescafe Creamy Latte",
+   "w": 141,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Nescafe Creamy White",
+   "w": 141,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Nescafe Original x2",
+   "w": 141,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Kape",
+   "n": "Nescafe Stick 48s",
+   "w": 149,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Bear Brand Choco",
+   "w": 92,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Bear Brand Swak Milk",
+   "w": 90,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Birch Tree Choco",
+   "w": 82,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Birch Tree Single",
+   "w": 76,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Birch Tree Twin",
+   "w": 125,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Champion Single",
+   "w": 101,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Champion Twin",
+   "w": 138,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Energen Choco",
+   "w": 105,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Energen Vanilla",
+   "w": 105,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Milo Single",
+   "w": 107,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Gatas at Choco Drinks",
+   "n": "Milo Twin",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Combi",
+   "w": 66,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Cream-O",
+   "w": 71,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Fita 15s",
+   "w": 95,
+   "r": 10,
+   "t": "May sulat na 103 (x10)"
+  },
+  {
+   "c": "Biscuits",
+   "n": "Hansel Chocolate",
+   "w": 69,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Hansel Crackers",
+   "w": 65,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Hansel Milky Strawberry",
+   "w": 69,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Hansel Mocha",
+   "w": 65,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Oreo Chocolate",
+   "w": 82,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Oreo Vanilla",
+   "w": 71,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Presto Peanut Butter",
+   "w": 66,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Rebisco Chocolate",
+   "w": 65,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Rebisco Crackers 10s",
+   "w": 66,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Rebisco Peanut Butter",
+   "w": 68,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Rebisco Strawberry",
+   "w": 68,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Skyflakes Condensada",
+   "w": 74,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
+   "n": "Skyflakes Plain 10s",
+   "w": 66,
+   "r": 10,
+   "t": "Malaking pack: 114"
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Doowee Donut",
+   "w": 103,
+   "r": 14,
+   "t": ""
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Fudgee Bar Chocolate",
+   "w": 85,
+   "r": 12,
+   "t": ""
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Fudgee Bar Macapuno",
+   "w": 85,
+   "r": 12,
+   "t": ""
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Fudgee Bar Vanilla",
+   "w": 90,
+   "r": 12,
+   "t": ""
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Whoopie",
+   "w": 103,
+   "r": 14,
+   "t": ""
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Monde Mamon",
+   "w": 188,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Cloud 9",
+   "w": 102,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Choco Mucho (all flavors)",
+   "w": 91,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Oishi Bits",
+   "w": 27,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Mang Juan Bits",
+   "w": 26,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Tinapay at Snacks",
+   "n": "Clover Bites",
+   "w": 51,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Nestea Lemon / Apple",
+   "w": 228,
+   "r": 115,
+   "t": "? Retail ay ½ box"
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Tang Orange",
+   "w": 228,
+   "r": 111,
+   "t": "? Retail ay ½ box"
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Magic Sarap",
+   "w": 80,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Ajinomoto",
+   "w": 83,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Oyster Sauce (350g)",
+   "w": 75,
+   "r": 38,
+   "t": "? Retail ay ½"
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Ginisa Mix",
+   "w": 52,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Reno (liver spread)",
+   "w": 28,
+   "r": 32,
+   "t": "?"
+  },
+  {
+   "c": "Sangkap at Grocery",
+   "n": "Sakia (pouch) 200ml",
+   "w": 102,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Softdrinks",
+   "n": "Coke Mismo",
+   "w": 202,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Softdrinks",
+   "n": "Isa pang softdrink (malabo ang sulat)",
+   "w": 91,
+   "r": null,
+   "t": "?"
+  },
+  {
+   "c": "Plastic Cups (Fiesta)",
+   "n": "Fiesta 3oz",
+   "w": null,
+   "r": 18,
+   "t": ""
+  },
+  {
+   "c": "Plastic Cups (Fiesta)",
+   "n": "Fiesta 5oz",
+   "w": null,
+   "r": 21,
+   "t": ""
+  },
+  {
+   "c": "Plastic Cups (Fiesta)",
+   "n": "Fiesta 7oz",
+   "w": null,
+   "r": 23.5,
+   "t": "?"
+  },
+  {
+   "c": "Plastic Cups (Fiesta)",
+   "n": "Fiesta 8oz",
+   "w": null,
+   "r": 25,
+   "t": ""
+  },
+  {
+   "c": "Plastic Cups (Fiesta)",
+   "n": "Fiesta 10oz",
+   "w": null,
+   "r": 28,
+   "t": "?"
+  },
+  {
+   "c": "Plastic Cups (Fiesta)",
+   "n": "Fiesta 12oz",
+   "w": null,
+   "r": 35,
+   "t": "?"
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Panda Spoon",
+   "w": null,
+   "r": 16,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Panda Fork",
+   "w": null,
+   "r": 16,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Paper Plate",
+   "w": 340,
+   "r": 25,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Labo 8x11",
+   "w": 145,
+   "r": 16,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Labo 10x14",
+   "w": 267,
+   "r": 27,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Labo 12x18",
+   "w": 345,
+   "r": 38,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Coolers (softdrinks)",
+   "w": 100,
+   "r": "15 / 22",
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "White Horse (ice bag)",
+   "w": 215,
+   "r": 27,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Patok 1½ x 10",
+   "w": null,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "16 Loo (softdrinks)",
+   "w": 225,
+   "r": 20,
+   "t": ""
+  },
+  {
+   "c": "Plastic Packaging",
+   "n": "Drinking Straw",
+   "w": null,
+   "r": 19,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Head & Shoulders Pink",
+   "w": 85,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Head & Shoulders Green",
+   "w": 85,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Head & Shoulders Blue",
+   "w": 90,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Head & Shoulders Apple",
+   "w": 90,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Palmolive Green",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Palmolive Violet",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Palmolive Pink",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Sunsilk Pink",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Sunsilk Violet",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Sunsilk Green",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Dove Blue",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Dove Pink",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Dove Yellow",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Shampoo",
+   "n": "Dove Green",
+   "w": 73,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Dove Conditioner Blue",
+   "w": 91,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Dove Conditioner Pink",
+   "w": 91,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Dove Conditioner Green",
+   "w": 91,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Dove Conditioner Gold",
+   "w": 91,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Creamsilk Sachet Green",
+   "w": 85,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Creamsilk Sachet Pink",
+   "w": 85,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Creamsilk Sachet Blue",
+   "w": 89,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Creamsilk Twinpack Green",
+   "w": 116,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Creamsilk Twinpack Pink",
+   "w": 116,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Creamsilk Keratin Pink",
+   "w": 78,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
+   "n": "Creamsilk Keratin Gold",
+   "w": 80,
+   "r": null,
+   "t": "May dalawang presyo (80 at 78): 80 ang pinili"
+  },
+  {
+   "c": "Toothpaste",
+   "n": "Colgate White",
+   "w": 110,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Toothpaste",
+   "n": "Colgate Green",
+   "w": 110,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Toothpaste",
+   "n": "Colgate Violet",
+   "w": 110,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Toothpaste",
+   "n": "Colgate Black",
+   "w": 110,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Toothpaste",
+   "n": "Close Up Red",
+   "w": 100,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Toothpaste",
+   "n": "Close Up Green",
+   "w": 100,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Safeguard White",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Safeguard Pink",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Safeguard Blue",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Safeguard Yellow",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Safeguard Green",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Bioderm Green",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Bioderm Pink",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Bioderm White",
+   "w": null,
+   "r": 22,
+   "t": "Kada piraso"
+  },
+  {
+   "c": "Sabon",
+   "n": "Silka Green",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Silka Yellow",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Cattleya 115g (box) White",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Cattleya 115g (box) Pink",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Cattleya 115g (box) Yellow",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Cattleya 78g (box) Pink",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Cattleya 78g (box) White",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Cattleya 78g (box) Yellow",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Bioderm 135g (box) Pink",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Bioderm 135g (box) Blue",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Bioderm 135g (box) White",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Sabon",
+   "n": "Bioderm 135g (box) Green",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Max Red",
+   "w": 47,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Max Yellow",
+   "w": 45,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Max Green",
+   "w": 47,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Max Orange",
+   "w": 48,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Frutos",
+   "w": 45,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "V-Fresh",
+   "w": 45,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Flattopps",
+   "w": 172,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Mentos",
+   "w": 47,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Fres Candy",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Potchi",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Snowbear 100pcs",
+   "w": null,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Candy",
+   "n": "Snowbear 50pcs",
+   "w": 67,
+   "r": null,
+   "t": ""
+  },
+  {
+   "c": "Noodles",
+   "n": "Lucky Me Beef / Chicken",
+   "w": 56,
+   "r": 10,
+   "t": "6 pcs = ₱56 · 1 pc = ₱10"
+  },
+  {
+   "c": "Noodles",
+   "n": "Lucky Me Laboyo",
+   "w": null,
+   "r": 12,
+   "t": "1 pc"
+  },
+  {
+   "c": "Noodles",
+   "n": "Pancit Canton (all flavors)",
+   "w": 90,
+   "r": null,
+   "t": "6 pcs"
+  },
+  {
+   "c": "Panlaba",
+   "n": "Downy x3 Antibac Safeguard",
+   "w": 93,
+   "r": 20,
+   "t": ""
+  },
+  {
+   "c": "Panlaba",
+   "n": "Downy x3 Cotton Fresh",
+   "w": 108,
+   "r": 20,
+   "t": "May dalawang presyo (106 at 108): 108 ang pinili"
+  },
+  {
+   "c": "Panlaba",
+   "n": "Downy x3 Passion",
+   "w": 108,
+   "r": 20,
+   "t": ""
+  },
+  {
+   "c": "Panlaba",
+   "n": "Downy x3 Garden Bloom",
+   "w": 108,
+   "r": 20,
+   "t": ""
+  },
+  {
+   "c": "Panlaba",
+   "n": "Downy x3 Mystique",
+   "w": 108,
+   "r": 20,
+   "t": ""
+  },
+  {
+   "c": "Panlaba",
+   "n": "Surf Powder x6 Single",
+   "w": 115,
+   "r": 9,
+   "t": ""
+  },
+  {
+   "c": "Panlaba",
+   "n": "Cami Powder Small",
+   "w": 48,
+   "r": 10,
+   "t": "Paki-verify ang spelling"
+  }
+ ]
+}

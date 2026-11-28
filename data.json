@@ -21,6 +21,13 @@
  "items": [
   {
    "c": "sigarilyo",
+   "n": "camel (red / lights)",
+   "w": 148,
+   "r": 8,
+   "t": ""
+  },
+  {
+   "c": "sigarilyo",
    "n": "fortune (green)",
    "w": 148,
    "r": 9,

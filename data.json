@@ -21,6 +21,13 @@
  "items": [
   {
    "c": "Dishwashing & Cleaning",
+   "n": "max glow (big)",
+   "w": null,
+   "r": 45,
+   "t": ""
+  },
+  {
+   "c": "Dishwashing & Cleaning",
    "n": "max glow (smal)",
    "w": null,
    "r": 25,

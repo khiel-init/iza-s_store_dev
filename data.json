@@ -24,6 +24,13 @@
  "items": [
   {
    "c": "Toothpaste",
+   "n": "close up (red green)",
+   "w": 100,
+   "r": 15,
+   "t": ""
+  },
+  {
+   "c": "Toothpaste",
    "n": "colgate (white green violet black)",
    "w": 110,
    "r": 15,

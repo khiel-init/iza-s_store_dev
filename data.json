@@ -23,6 +23,13 @@
  "items": [
   {
    "c": "frozen",
+   "n": "tj hot dog regular",
+   "w": 200,
+   "r": 10,
+   "t": ""
+  },
+  {
+   "c": "frozen",
    "n": "tj hotdog jumbo",
    "w": 200,
    "r": 15,

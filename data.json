@@ -20,6 +20,13 @@
  "items": [
   {
    "c": "Biscuits",
+   "n": "wafello (small)",
+   "w": null,
+   "r": 15,
+   "t": ""
+  },
+  {
+   "c": "Biscuits",
    "n": "cheesecake (30g)",
    "w": null,
    "r": 10,

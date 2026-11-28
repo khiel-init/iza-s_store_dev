@@ -21,6 +21,13 @@
  "items": [
   {
    "c": "sigarilyo",
+   "n": "mighty (green)",
+   "w": 168,
+   "r": 9,
+   "t": ""
+  },
+  {
+   "c": "sigarilyo",
    "n": "winston",
    "w": null,
    "r": null,

@@ -21,6 +21,13 @@
  "items": [
   {
    "c": "sigarilyo",
+   "n": "marlboro (all variants)",
+   "w": 180,
+   "r": 11,
+   "t": ""
+  },
+  {
+   "c": "sigarilyo",
    "n": "camel (red / lights)",
    "w": 148,
    "r": 8,

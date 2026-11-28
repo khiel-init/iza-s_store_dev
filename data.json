@@ -9,7 +9,6 @@
   "Plastic Cups (Fiesta)",
   "Plastic Packaging",
   "Shampoo",
-  "Conditioner",
   "Toothpaste",
   "Sabon",
   "Candy",
@@ -1561,83 +1560,6 @@
    "w": 73,
    "r": 9,
    "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Dove Conditioner Blue",
-   "w": 91,
-   "r": 10,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Dove Conditioner Pink",
-   "w": 91,
-   "r": 10,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Dove Conditioner Green",
-   "w": 91,
-   "r": 10,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Dove Conditioner Gold",
-   "w": 91,
-   "r": 10,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Creamsilk Sachet Green",
-   "w": 85,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Creamsilk Sachet Pink",
-   "w": 85,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Creamsilk Sachet Blue",
-   "w": 89,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Creamsilk Twinpack Green",
-   "w": 116,
-   "r": 13,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Creamsilk Twinpack Pink",
-   "w": 116,
-   "r": 13,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Creamsilk Keratin Pink",
-   "w": 78,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Conditioner",
-   "n": "Creamsilk Keratin Gold",
-   "w": 80,
-   "r": 9,
-   "t": "May dalawang presyo (80 at 78): 80 ang pinili"
   },
   {
    "c": "Toothpaste",

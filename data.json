@@ -18,6 +18,13 @@
  ],
  "items": [
   {
+   "c": "Softdrinks",
+   "n": "All soft drinks (de-bote)",
+   "w": null,
+   "r": 15,
+   "t": ""
+  },
+  {
    "c": "Sangkap at Grocery",
    "n": "suka(200ml)",
    "w": 102,

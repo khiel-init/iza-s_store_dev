@@ -23,6 +23,13 @@
  "items": [
   {
    "c": "frozen",
+   "n": "tj hotdog jumbo",
+   "w": 200,
+   "r": 15,
+   "t": ""
+  },
+  {
+   "c": "frozen",
    "n": "cdo idol cheese dog regular (10pcs)",
    "w": null,
    "r": 75,

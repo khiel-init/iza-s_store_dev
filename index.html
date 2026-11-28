@@ -1,93 +1,10 @@
 <!DOCTYPE html>
-<html lang="fil"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aiza's Store Price List</title>
-<style>
-:root{--bg:#f8f6fc;--tx:#241a36;--mu:#85789c;--v:#5b2fb0;--o:#c2690a;--bd:#e4ddf0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15101f;--tx:#ede8f7;--mu:#9a8db3;--v:#b79cf2;--o:#f0b04a;--bd:#2d2440}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-header,.bar,main,footer{max-width:640px;margin:0 auto;padding-left:18px;padding-right:18px}
-header{padding-top:28px}
-h1{margin:0;font:400 28px Georgia,"Times New Roman",serif;color:var(--v)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-top:14px;padding-bottom:6px;z-index:5}
-input{width:100%;padding:10px 0;font:inherit;font-size:16px;border:0;border-bottom:1.5px solid var(--bd);background:transparent;color:var(--tx);outline:none;border-radius:0}
-input:focus{border-color:var(--v)}
-.chips{display:flex;gap:16px;overflow-x:auto;padding:12px 0 6px}
-.chip{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:2px 0;font:inherit;font-size:13px;color:var(--mu);cursor:pointer}
-.chip.on{color:var(--v);border-color:var(--v)}
-main{padding-bottom:30px}
-h2{font:italic 400 15px Georgia,serif;color:var(--v);margin:26px 0 4px}
-.item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--bd)}
-.n{font-weight:500}.nt{font-size:12px;color:var(--mu);margin-top:2px}
-.p{display:flex;gap:18px;text-align:right;flex:none}
-.p small{display:block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
-.p b{font-weight:600;font-variant-numeric:tabular-nums}
-.p .w b{color:var(--v)}.p .r b{color:var(--o)}.na{color:var(--mu)!important;font-weight:400!important}
-.empty{text-align:center;color:var(--mu);padding:40px 0}
-footer{padding-bottom:36px;font-size:12px;color:var(--mu)}
-</style></head><body>
-<header><h1>Aiza's Store Price List</h1></header>
-<div class="bar"><input id="q" type="search" placeholder="Search..." autocomplete="off">
-<div class="chips" id="chips"></div></div>
-<main id="list"></main>
-<footer>“—” = walang nakasulat na presyo. “?” = malabo ang sulat, paki-check. Wholesale = kada pack/box; Retail = kada piraso. “Presyo” = hindi tinukoy kung wholesale o retail.</footer>
-<script>
-const D=[
-["Kape","Greatest Choco",127,null],["Kape","Greatest Granules 20g",27,null],["Kape","Greatest Premium Stick",104,null],["Kape","Greatest Premium 20g",29,null],["Kape","Greatest White",127,null],["Kape","Kopiko Black",129,null],["Kape","Kopiko Blanca",129,null],["Kape","Kopiko Brown",129,null],["Kape","Nescafe 20g",29,null],["Kape","Nescafe Creamy Latte",141,null],["Kape","Nescafe Creamy White",141,null],["Kape","Nescafe Original x2",141,null],["Kape","Nescafe Stick 48s",149,null],
-["Gatas at Choco Drinks","Bear Brand Choco",92,null],["Gatas at Choco Drinks","Bear Brand Swak Milk",90,null],["Gatas at Choco Drinks","Birch Tree Choco",82,null],["Gatas at Choco Drinks","Birch Tree Single",76,null],["Gatas at Choco Drinks","Birch Tree Twin",125,null],["Gatas at Choco Drinks","Champion Single",101,null],["Gatas at Choco Drinks","Champion Twin",138,null],["Gatas at Choco Drinks","Energen Choco",105,null],["Gatas at Choco Drinks","Energen Vanilla",105,null],["Gatas at Choco Drinks","Milo Single",107,null],["Gatas at Choco Drinks","Milo Twin",null,null],
-["Biscuits","Combi",66,10],["Biscuits","Cream-O",71,10],["Biscuits","Fita 15s",95,10,"May sulat na 103 (x10)"],["Biscuits","Hansel Chocolate",69,10],["Biscuits","Hansel Crackers",65,10],["Biscuits","Hansel Milky Strawberry",69,10],["Biscuits","Hansel Mocha",65,10],["Biscuits","Oreo Chocolate",82,10],["Biscuits","Oreo Vanilla",71,10],["Biscuits","Presto Peanut Butter",66,10],["Biscuits","Rebisco Chocolate",65,10],["Biscuits","Rebisco Crackers 10s",66,10],["Biscuits","Rebisco Peanut Butter",68,10],["Biscuits","Rebisco Strawberry",68,10],["Biscuits","Skyflakes Condensada",74,10],["Biscuits","Skyflakes Plain 10s",66,10,"Malaking pack: 114"],
-["Tinapay at Snacks","Doowee Donut",103,14],["Tinapay at Snacks","Fudgee Bar Chocolate",85,12],["Tinapay at Snacks","Fudgee Bar Macapuno",85,12],["Tinapay at Snacks","Fudgee Bar Vanilla",90,12],["Tinapay at Snacks","Whoopie",103,14],["Tinapay at Snacks","Monde Mamon",188,null,"?"],["Tinapay at Snacks","Cloud 9",102,null,"?"],["Tinapay at Snacks","Choco Mucho (all flavors)",91,null,"?"],["Tinapay at Snacks","Oishi Bits",27,null,"?"],["Tinapay at Snacks","Mang Juan Bits",26,null,"?"],["Tinapay at Snacks","Clover Bites",51,null,"?"],
-["Sangkap at Grocery","Nestea Lemon / Apple",228,115,"? Retail ay ½ box"],["Sangkap at Grocery","Tang Orange",228,111,"? Retail ay ½ box"],["Sangkap at Grocery","Magic Sarap",80,null],["Sangkap at Grocery","Ajinomoto",83,null,"?"],["Sangkap at Grocery","Oyster Sauce (350g)",75,38,"? Retail ay ½"],["Sangkap at Grocery","Ginisa Mix",52,null,"?"],["Sangkap at Grocery","Reno (liver spread)",28,32,"?"],["Sangkap at Grocery","Sakia (pouch) 200ml",102,null,"?"],
-["Softdrinks","Coke Mismo",202,null,"?"],["Softdrinks","Isa pang softdrink (malabo ang sulat)",91,null,"?"],
-["Plastic Cups (Fiesta)","Fiesta 3oz",null,18],["Plastic Cups (Fiesta)","Fiesta 5oz",null,21],["Plastic Cups (Fiesta)","Fiesta 7oz",null,23.5,"?"],["Plastic Cups (Fiesta)","Fiesta 8oz",null,25],["Plastic Cups (Fiesta)","Fiesta 10oz",null,28,"?"],["Plastic Cups (Fiesta)","Fiesta 12oz",null,35,"?"],
-["Plastic Packaging","Panda Spoon",null,16],["Plastic Packaging","Panda Fork",null,16],["Plastic Packaging","Paper Plate",340,25],["Plastic Packaging","Labo 8x11",145,16],["Plastic Packaging","Labo 10x14",267,27],["Plastic Packaging","Labo 12x18",345,38],["Plastic Packaging","Coolers (softdrinks)",100,"15 / 22"],["Plastic Packaging","White Horse (ice bag)",215,27],["Plastic Packaging","Patok 1½ x 10",null,10],["Plastic Packaging","16 Loo (softdrinks)",225,20],["Plastic Packaging","Drinking Straw",null,19]
-];
-const G=(c,b,cols,p,k)=>cols.map(x=>[c,b+" "+x,null,null,k,p]);
-const H=(c,b,cols,r,k)=>cols.map(x=>[c,b+" "+x,null,r,k]);
-D.push(
-...G("Shampoo","Head & Shoulders",["Pink","Green"],85),
-...G("Shampoo","Head & Shoulders",["Blue","Apple"],90),
-...G("Shampoo","Palmolive",["Green","Violet","Pink"],73),
-...G("Shampoo","Sunsilk",["Pink","Violet","Green"],73),
-...G("Shampoo","Dove",["Blue","Pink","Yellow","Green"],73),
-...G("Conditioner","Dove Conditioner",["Blue","Pink","Green","Gold"],91),
-...G("Conditioner","Creamsilk Sachet",["Green","Pink"],85),
-...G("Conditioner","Creamsilk Sachet",["Blue"],89),
-...G("Conditioner","Creamsilk Twinpack",["Green","Pink"],116),
-...G("Conditioner","Creamsilk Keratin",["Pink"],78),
-...G("Conditioner","Creamsilk Keratin",["Gold"],80,"May dalawang presyo (80 at 78): 80 ang pinili"),
-...G("Toothpaste","Colgate",["White","Green","Violet","Black"],110),
-...G("Toothpaste","Close Up",["Red","Green"],100),
-...H("Sabon","Safeguard",["White","Pink","Blue","Yellow","Green"],22,"Kada piraso"),
-...H("Sabon","Bioderm",["Green","Pink","White"],22,"Kada piraso"),
-...G("Sabon","Silka",["Green","Yellow"],null),
-...G("Sabon","Cattleya 115g (box)",["White","Pink","Yellow"],null),
-...G("Sabon","Cattleya 78g (box)",["Pink","White","Yellow"],null),
-...G("Sabon","Bioderm 135g (box)",["Pink","Blue","White","Green"],null),
-...[["Red",47],["Yellow",45],["Green",47],["Orange",48]].map(([x,p])=>["Candy","Max "+x,null,null,"",p]),
-["Candy","Frutos",null,null,"",45],["Candy","V-Fresh",null,null,"",45],["Candy","Flattopps",null,null,"",172],["Candy","Mentos",null,null,"",47],["Candy","Fres Candy",null,null,"",null],["Candy","Potchi",null,null,"",null],["Candy","Snowbear 100pcs",null,null,"",null],["Candy","Snowbear 50pcs",null,null,"",67],
-["Noodles","Lucky Me Beef / Chicken",56,10,"6 pcs = ₱56 · 1 pc = ₱10"],["Noodles","Lucky Me Laboyo",null,12,"1 pc"],["Noodles","Pancit Canton (all flavors)",90,null,"6 pcs"]
-);
-D.push(
-["Panlaba","Downy x3 Antibac Safeguard",93,20],
-["Panlaba","Downy x3 Cotton Fresh",108,20,"May dalawang presyo (106 at 108): 108 ang pinili"],
-["Panlaba","Downy x3 Passion",108,20],
-["Panlaba","Downy x3 Garden Bloom",108,20],
-["Panlaba","Downy x3 Mystique",108,20],
-["Panlaba","Surf Powder x6 Single",115,9],
-["Panlaba","Cami Powder Small",48,10,"Paki-verify ang spelling"]
-);
-const cats=["Lahat",...new Set(D.map(d=>d[0]))];let cat="Lahat";
-const $=id=>document.getElementById(id);
-const f=v=>v==null?'<b class="na">—</b>':'<b>'+(typeof v==="number"?"₱"+v.toLocaleString("en-PH",{minimumFractionDigits:v%1?2:0}):"₱"+v.replace(" / "," / ₱"))+'</b>';
-function render(){
-const t=$("q").value.trim().toLowerCase(),g={};
-D.filter(d=>(cat==="Lahat"||d[0]===cat)&&(d[1]+" "+d[0]).toLowerCase().includes(t)).forEach(d=>(g[d[0]]=g[d[0]]||[]).push(d));
-const k=Object.keys(g);
-$("list").innerHTML=k.length?k.map(c=>"<h2>"+c+"</h2>"+g[c].map(d=>'<div class="item"><div><div class="n">'+d[1]+'</div>'+(d[4]?'<div class="nt">'+d[4]+'</div>':'')+'</div><div class="p">'+(d[5]!==undefined?'<div><small>Presyo</small>'+f(d[5])+'</div>':'<div class="w"><small>Wholesale</small>'+f(d[2])+'</div><div class="r"><small>Retail</small>'+f(d[3])+'</div>')+'</div></div>').join("")).join(""):'<div class="empty">Walang nahanap</div>';
-}
-$("chips").innerHTML=cats.map(c=>'<button class="chip'+(c===cat?" on":"")+'">'+c+'</button>').join("");
-$("chips").onclick=e=>{if(e.target.className.startsWith("chip")){cat=e.target.textContent;[...$("chips").children].forEach(b=>b.classList.toggle("on",b.textContent===cat));render()}};
-$("q").oninput=render;render();
-</script></body></html>
+<html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e6b49"><title>Aiza’s Store Price List</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="hin"><div><h1>Aiza’s Store</h1><p id="sub">Price list: wholesale at retail</p></div><div class="adm" id="adm"></div></div></header>
+<div class="bar"><input id="q" type="search" placeholder="Hanapin ang produkto…" autocomplete="off" aria-label="Hanapin ang produkto"><nav class="chips" id="chips" aria-label="Mga category"></nav></div>
+<div id="tools" hidden></div>
+<main id="list" aria-live="polite"><div class="empty">Naglo-load ng presyo…</div></main>
+<footer><p>“—” = walang nakasulat na presyo. “?” = malabo ang sulat, paki-check. Wholesale = kada pack/box. Retail = kada piraso.</p><button class="lnk" id="adl">Admin</button></footer>
+<dialog id="dg"></dialog><div id="toast" role="status"></div>
+<script src="script.js" defer></script></body></html>

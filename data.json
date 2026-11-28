@@ -24,6 +24,13 @@
  "items": [
   {
    "c": "Conditioner",
+   "n": "head and shoulder",
+   "w": 90,
+   "r": 8,
+   "t": ""
+  },
+  {
+   "c": "Conditioner",
    "n": "head and shoulder (pink / green)",
    "w": 85,
    "r": 8,

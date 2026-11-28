@@ -80,7 +80,7 @@ const go=async()=>{if(!await chk(p.value)){p.value='';p.placeholder='Maling pass
 ask=false;const c=cfgGet();if(!c){setupMode=true;draw();adm();return}
 try{S=await ghGet(c);st=''}catch(e){st='Hindi ma-load ('+e.message+')'}edit=true;draw();adm()};
 g.onclick=go;p.onkeydown=e=>{if(e.key==='Enter')go()};const x=el('button',0,'✕');x.onclick=()=>{ask=false;adm()};a.append(p,g,x);setTimeout(()=>p.focus(),0);return}
-const b=el('button',0,'Edit');b.onclick=()=>{ask=true;adm()};a.appendChild(b);return}
+return}
 const d=el('button','pri','Done');d.disabled=busy;d.onclick=done;
 const s=el('button',0,'⚙');s.title='GitHub settings';s.onclick=()=>{localStorage.removeItem(GK);setupMode=true;draw();adm()};a.append(d,s)}
 let etag=null;
@@ -95,3 +95,6 @@ if(edit||dirty||setupMode)return;
 S=d;draw()}
 setInterval(()=>{if(!edit&&!setupMode&&!ask&&!document.hidden)boot()},20000);
 $('q').oninput=draw;boot();adm();
+const AK='1257283819';
+function chkHash(){if(location.hash==='#'+AK){history.replaceState(null,'',location.pathname+location.search);if(!edit){ask=true;adm()}}}
+chkHash();addEventListener('hashchange',chkHash);

@@ -14,17 +14,9 @@
   "Sabon",
   "Candy",
   "Noodles",
-  "Panlaba",
-  "school supplies"
+  "Panlaba"
  ],
  "items": [
-  {
-   "c": "school supplies",
-   "n": "ball pen",
-   "w": 165,
-   "r": 10,
-   "t": "testing"
-  },
   {
    "c": "Kape",
    "n": "Greatest Choco",

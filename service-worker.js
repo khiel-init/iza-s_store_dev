@@ -7,9 +7,9 @@ const ICONS = PREFIX + 'icons-' + VERSION;   // icons (cache-first)
 
 const PAGE_FILES = ['./', 'index.html', 'style.css', 'script.js', 'data.json', 'manifest.json'];
 const ICON_FILES = [
-  'icons/icon-192.png', 'icons/icon-512.png',
-  'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png'
+  'icon-192.png', 'icon-512.png',
+  'icon-maskable-192.png', 'icon-maskable-512.png',
+  'apple-touch-icon.png'
 ];
 
 /* Cache each file on its own so one missing file can never break installation. */
@@ -84,6 +84,8 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;                   // api.github.com etc. are never touched
   const scopePath = new URL(self.registration.scope).pathname;
   if (!url.pathname.startsWith(scopePath)) return;                   // stay inside /iza-s_store/
-  if (url.pathname.startsWith(scopePath + 'icons/')) e.respondWith(cacheFirst(req));
+  const file = url.pathname.slice(scopePath.length);
+  if (ICON_FILES.includes(file)) e.respondWith(cacheFirst(req));
   else e.respondWith(networkFirst(req));
 });
+    

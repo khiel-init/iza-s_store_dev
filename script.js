@@ -1,7 +1,7 @@
 'use strict';
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let S={cats:[],items:[]},cat='Lahat',edit=false,dirty=false,busy=false,st='',sha=null,timer=null,etag=null,last='',tt;
+let S={cats:[],items:[]},cat='All',edit=false,dirty=false,busy=false,st='',sha=null,timer=null,etag=null,last='',tt;
 const GK='aiza_gh_v1',dg=$('dg');
 const sig=d=>JSON.stringify(d);
 const mon=v=>v==null||v===''?null:typeof v==='number'?'₱'+v.toLocaleString('en-PH',{minimumFractionDigits:v%1?2:0}):'₱'+String(v).replace(/ *\/ */g,' / ₱');
@@ -24,69 +24,71 @@ if(!f.isConnected)return;ok.disabled=false;if(r)msg.textContent=r;else dg.close(
 dg.append(f);dg.showModal();
 if(!danger){const a=f.querySelector('input,select');if(a)a.focus()}}
 dg.onclick=e=>{if(e.target===dg)dg.close()};
-const confirmDlg=(m,fn)=>dlg('Sigurado ka ba?',[{p:m}],'Burahin',()=>{fn()},1);
+const confirmDlg=(m,fn)=>dlg('Are you sure?',[{p:m}],'Delete',()=>{fn()},1);
 
 /* ---------- list ---------- */
 const price=(c,l,v)=>{const d=el('div','pr '+c),m=mon(v);d.append(el('small',0,l),el('b',m?'':'na',m||'—'));return d};
 function card(it){const c=el('article','card'),t=el('div');t.append(el('div','n',it.n));if(it.t)t.append(el('div','nt',it.t));
 const p=el('div','pp');p.append(price('w','Wholesale',it.w),price('r','Retail',it.r));c.append(t,p);
-if(edit){const a=el('div','acts'),e=el('button','mini','I-edit'),d=el('button','mini dl','Burahin');
+if(edit){const a=el('div','acts'),e=el('button','mini','Edit'),d=el('button','mini dl','Delete');
 e.onclick=()=>prodDlg(it);
-d.onclick=()=>confirmDlg('Burahin ang “'+it.n+'”?',()=>{S.items=S.items.filter(x=>x!==it);mark();draw();toast('Nabura ang product')});
+d.onclick=()=>confirmDlg('Delete “'+it.n+'”?',()=>{S.items=S.items.filter(x=>x!==it);mark();draw();toast('Product deleted')});
 a.append(e,d);c.append(a)}
 return c}
+const words=t=>(String(t).toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
+const hit=(i,c,qw)=>{const w=new Set(words(i.n+' '+(i.t||'')+' '+c));return qw.every(x=>w.has(x))};
 function draw(keep){
-const q=$('q').value.trim().toLowerCase(),L=$('list'),fr=document.createDocumentFragment();
-if(cat!=='Lahat'&&!S.cats.includes(cat))cat='Lahat';
+const q=$('q').value.trim().toLowerCase(),qw=words(q),L=$('list'),fr=document.createDocumentFragment();
+if(cat!=='All'&&!S.cats.includes(cat))cat='All';
 let any=false;
-S.cats.filter(c=>q||cat==='Lahat'||c===cat).forEach(c=>{
-const its=S.items.filter(i=>i.c===c&&(!q||(i.n+' '+(i.t||'')+' '+c).toLowerCase().includes(q)));
+S.cats.filter(c=>q||cat==='All'||c===cat).forEach(c=>{
+const its=S.items.filter(i=>i.c===c&&(!qw.length||hit(i,c,qw)));
 if(!its.length&&!(edit&&!q))return;any=true;
 const s=el('section','cs'),h=el('div','hd'),t=el('h2',0,c);t.append(el('span','ct',its.length));h.append(t);
-if(edit&&!q){const b=el('div','acts'),r=el('button','mini','Rename'),d=el('button','mini dl','Burahin');
+if(edit&&!q){const b=el('div','acts'),r=el('button','mini','Rename'),d=el('button','mini dl','Delete');
 r.onclick=()=>catDlg(c);
 d.onclick=()=>{const n=S.items.filter(i=>i.c===c).length;
-confirmDlg('Burahin ang category na “'+c+'”'+(n?' at ang '+n+' product dito?':'?'),()=>{S.cats=S.cats.filter(x=>x!==c);S.items=S.items.filter(i=>i.c!==c);mark();draw();toast('Nabura ang category')})};
+confirmDlg('Delete the category “'+c+'”'+(n?' and its '+n+(n===1?' product?':' products?'):'?'),()=>{S.cats=S.cats.filter(x=>x!==c);S.items=S.items.filter(i=>i.c!==c);mark();draw();toast('Category deleted')})};
 b.append(r,d);h.append(b)}
 s.append(h);
-if(!its.length)s.append(el('div','empty sm','Wala pang product dito. I-tap ang “+ Add product”.'));
+if(!its.length)s.append(el('div','empty sm','No products here yet. Tap “+ Add product” to add one.'));
 else{const g=el('div','grid');its.forEach(i=>g.append(card(i)));s.append(g)}
 fr.append(s)});
 L.replaceChildren(fr);
-if(!any)L.append(el('div','empty',q?'Walang nahanap para sa “'+$('q').value.trim()+'”. Subukan ang ibang salita.':'Wala pang product.'));
+if(!any)L.append(el('div','empty',q?'No results for “'+$('q').value.trim()+'”. Try a different word.':'No products yet.'));
 if(keep)return;
 const cf=document.createDocumentFragment();
-['Lahat',...S.cats].forEach(c=>{const b=el('button','chip'+(c===cat?' on':''),c);b.onclick=()=>{cat=c;draw();const o=document.querySelector('.chip.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})};cf.append(b)});
+['All',...S.cats].forEach(c=>{const b=el('button','chip'+(c===cat?' on':''),c);b.onclick=()=>{cat=c;draw();const o=document.querySelector('.chip.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})};cf.append(b)});
 $('chips').replaceChildren(cf);
-$('sub').textContent=S.items.length?S.items.length+' products sa '+S.cats.length+' categories':'Price list: wholesale at retail';
+$('sub').textContent=S.items.length?S.items.length+' products in '+S.cats.length+' categories':'Wholesale and retail prices';
 const tl=$('tools');tl.replaceChildren();tl.hidden=!edit;
 if(edit){const a=el('button','btn pri','+ Add product'),b=el('button','btn','+ Add category');
 a.onclick=()=>prodDlg();b.onclick=()=>catDlg();tl.append(a,b)}}
 
 /* ---------- add / edit forms ---------- */
 function prodDlg(it){
-if(!S.cats.length){toast('Mag-add muna ng category');return catDlg()}
+if(!S.cats.length){toast('Please add a category first');return catDlg()}
 const isNew=!it;
-dlg(isNew?'Add product':'I-edit ang product',[
-{k:'n',l:'Pangalan',v:it&&it.n,ph:'hal. Nescafe Classic 25g'},
-{k:'c',l:'Category',opts:S.cats,v:it?it.c:(cat!=='Lahat'?cat:S.cats[0])},
-{k:'w',l:'Wholesale (kada pack/box)',v:it&&it.w,ph:'hal. 120',im:'decimal'},
-{k:'r',l:'Retail (kada piraso)',v:it&&it.r,ph:'hal. 6',im:'decimal'},
+dlg(isNew?'Add product':'Edit product',[
+{k:'n',l:'Name',v:it&&it.n,ph:'e.g. Nescafe Classic 25g'},
+{k:'c',l:'Category',opts:S.cats,v:it?it.c:(cat!=='All'?cat:S.cats[0])},
+{k:'w',l:'Wholesale (per pack/box)',v:it&&it.w,ph:'e.g. 120',im:'decimal'},
+{k:'r',l:'Retail (per piece)',v:it&&it.r,ph:'e.g. 6',im:'decimal'},
 {k:'t',l:'Note (optional)',v:it&&it.t}],isNew?'Add product':'Save',I=>{
-const n=I.n.value.trim();if(!n)return 'Lagyan ng pangalan ang product.';
+const n=I.n.value.trim();if(!n)return 'Please enter a product name.';
 const c=I.c.value,w=num(I.w.value),r=num(I.r.value);
-if([w,r].some(x=>typeof x==='number'&&x<0))return 'Hindi puwedeng negatibo ang presyo.';
-if(S.items.some(x=>x!==it&&x.c===c&&x.n.toLowerCase()===n.toLowerCase()))return 'Nasa category na ito na ang product.';
+if([w,r].some(x=>typeof x==='number'&&x<0))return 'Prices can’t be negative.';
+if(S.items.some(x=>x!==it&&x.c===c&&x.n.toLowerCase()===n.toLowerCase()))return 'This product already exists in this category.';
 const v={c,n,w,r,t:I.t.value.trim()};
-if(isNew){S.items.unshift(v);if(cat!=='Lahat')cat=c}else Object.assign(it,v);
-mark();draw();toast(isNew?'Naidagdag ang product':'Na-update ang product')})}
+if(isNew){S.items.unshift(v);if(cat!=='All')cat=c}else Object.assign(it,v);
+mark();draw();toast(isNew?'Product added':'Product updated')})}
 function catDlg(old){
-dlg(old?'Rename category':'Add category',[{k:'n',l:'Pangalan ng category',v:old,ph:'hal. Inumin'}],old?'Save':'Add category',I=>{
-const n=I.n.value.trim();if(!n)return 'Lagyan ng pangalan ang category.';
-if(S.cats.some(c=>c!==old&&c.toLowerCase()===n.toLowerCase()))return 'Mayroon nang ganitong category.';
+dlg(old?'Rename category':'Add category',[{k:'n',l:'Category name',v:old,ph:'e.g. Drinks'}],old?'Save':'Add category',I=>{
+const n=I.n.value.trim();if(!n)return 'Please enter a category name.';
+if(S.cats.some(c=>c!==old&&c.toLowerCase()===n.toLowerCase()))return 'This category already exists.';
 if(old){if(n===old)return;S.cats=S.cats.map(c=>c===old?n:c);S.items.forEach(i=>{if(i.c===old)i.c=n});if(cat===old)cat=n}
 else{S.cats.push(n);cat=n}
-mark();draw();toast(old?'Na-rename ang category':'Naidagdag ang category')})}
+mark();draw();toast(old?'Category renamed':'Category added')})}
 
 /* ---------- admin: password + GitHub save ---------- */
 const PW={s:'b1f060423ed48d7bf40a5a6ac539469f',h:'562e229d5b2a608400f5d51c6f5a216a0458cb0616bb6a2cc26f1044330e05ce',n:200000};
@@ -108,40 +110,60 @@ if(!r.ok)throw new Error(r.status);sha=(await r.json()).content.sha}
 const mark=()=>{dirty=true;st='Saving…';adm();clearTimeout(timer);timer=setTimeout(flush,1200)};
 async function flush(){const c=cfgGet();if(!c)return;busy=true;adm();
 const out={cats:S.cats,items:S.items.filter(i=>i.n)};
-try{await ghPut(c,out);dirty=false;st='Saved';last=sig(out)}catch(e){st='Hindi na-save ('+e.message+')'}
+try{await ghPut(c,out);dirty=false;st='Saved';last=sig(out)}catch(e){st='Couldn’t save ('+e.message+')'}
 busy=false;adm()}
-async function done(){clearTimeout(timer);if(dirty)await flush();if(dirty)return;edit=false;st='';draw();adm();toast('Tapos na ang pag-edit')}
+async function done(){clearTimeout(timer);if(dirty)await flush();if(dirty)return;edit=false;st='';draw();adm();toast('Editing finished')}
 function adm(){const a=$('adm');a.replaceChildren();if(!edit)return;
 a.append(el('span','st',st||'Edit mode'));
 const d=el('button','btn pri','Done'),s=el('button','btn','⚙');d.disabled=busy;d.onclick=done;
 s.title='GitHub settings';s.setAttribute('aria-label','GitHub settings');s.onclick=connect;a.append(d,s)}
 const rp=(()=>{const h=location.hostname;return h.endsWith('.github.io')?h.split('.')[0]+'/'+(location.pathname.split('/')[1]||h):''})();
 function connect(){const c=cfgGet()||{};
-dlg('Connect to GitHub',[{p:'Isang beses lang ito. Ang token ay mase-save sa browser na ito lang, hindi sa website.'},
+dlg('Connect to GitHub',[{p:'You only need to do this once. The token is saved in this browser only, not on the website.'},
 {k:'r',l:'Repo',ph:'owner/repo',v:c.repo||rp},{k:'b',l:'Branch',ph:'main',v:c.branch||'main'},{k:'t',l:'GitHub token',type:'password'}],'Connect',async I=>{
 const n={repo:I.r.value.trim(),branch:I.b.value.trim()||'main',token:I.t.value.trim()};
-if(!/^[^/\s]+\/[^/\s]+$/.test(n.repo))return 'Ilagay ang repo bilang owner/repo.';
-if(!n.token)return 'Ilagay ang GitHub token.';
-try{S=await ghGet(n)}catch(e){return 'Hindi maka-connect ('+e.message+'). Check ang repo, branch at token.'}
+if(!/^[^/\s]+\/[^/\s]+$/.test(n.repo))return 'Enter the repo as owner/repo.';
+if(!n.token)return 'Enter your GitHub token.';
+try{S=await ghGet(n)}catch(e){return 'Couldn’t connect ('+e.message+'). Check the repo, branch and token.'}
 localStorage.setItem(GK,JSON.stringify(n));edit=true;last=sig(S);draw();adm()})}
 function login(){
 dlg('Admin access',[{k:'p',l:'Secret key',type:'password'}],'Enter',async I=>{
-if(!await chk(I.p.value))return 'Maling secret key.';
+if(!await chk(I.p.value))return 'Incorrect secret key.';
 const c=cfgGet();if(!c){connect();return}
-try{S=await ghGet(c);last=sig(S);st=''}catch(e){st='Hindi ma-load ('+e.message+')'}
+try{S=await ghGet(c);last=sig(S);st=''}catch(e){st='Couldn’t load ('+e.message+')'}
 edit=true;draw();adm()})}
 
 /* ---------- load + refresh ---------- */
 function apply(d){if(!d||!Array.isArray(d.items)||!Array.isArray(d.cats)||edit||dirty||dg.open)return;
 const s=sig(d);if(s===last)return;last=s;S=d;draw()}
 async function boot(){
-if(!last){try{apply(await(await fetch('data.json',{cache:'no-cache'})).json())}catch(e){if(!last)$('list').replaceChildren(el('div','empty','Hindi ma-load ang price list. Subukang i-refresh.'))}}
+if(!last){try{apply(await(await fetch('data.json',{cache:'no-cache'})).json())}catch(e){if(!last)$('list').replaceChildren(el('div','empty','Couldn’t load the price list. Please try refreshing the page.'))}}
 if(rp){try{const r=await fetch('https://api.github.com/repos/'+rp+'/contents/data.json',{headers:{Accept:'application/vnd.github.raw+json',...(etag?{'If-None-Match':etag}:{})}});
 if(r.ok){etag=r.headers.get('ETag');apply(await r.json())}}catch(e){}}}
 let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>draw(1),100)};
-$('adl').onclick=login;
+
+/* ---------- voice search ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('mic'),PH=$('q').placeholder;
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const vocab=()=>{const v=new Set();S.items.forEach(i=>words(i.n+' '+(i.t||'')+' '+i.c).forEach(w=>v.add(w)));S.cats.forEach(c=>words(c).forEach(w=>v.add(w)));return v};
+const ky=w=>w.replace(/ph/g,'f').replace(/ck/g,'k').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
+const snap=(w,v)=>{if(v.has(w)||w.length<3||/\d/.test(w))return w;const lim=w.length<=4?1:2,kw=ky(w);let b=w,bd=lim+1;v.forEach(x=>{if(Math.abs(x.length-w.length)>lim)return;const d=Math.min(lev(w,x),lev(kw,ky(x)));if(d<bd){bd=d;b=x}});return b};
+const pick=(alts,v)=>{let best=[],bs=-1;alts.forEach((t,k)=>{const w=words(t),n=w.filter(x=>v.has(x)).length,s=w.length?n/w.length*100+n-k*.5:-1;if(s>bs){bs=s;best=w}});return best.map(w=>snap(w,v)).join(' ')};
+let rec=null;
+function voice(){
+if(rec){try{rec.stop()}catch(e){}return}
+const r=new SR();rec=r;r.lang='en-PH';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+r.onstart=()=>{mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');$('q').placeholder='Listening…'};
+r.onresult=e=>{const res=e.results[e.results.length-1];
+if(res.isFinal){const alts=Array.from(res).map(a=>a.transcript);$('q').value=pick(alts,vocab())||alts[0].trim()}
+else $('q').value=res[0].transcript;
+draw(1)};
+r.onerror=e=>{const m={'not-allowed':'Microphone access is blocked. Please allow it in your browser settings.','service-not-allowed':'Microphone access is blocked. Please allow it in your browser settings.','no-speech':'I didn’t hear anything. Tap the mic and try again.','audio-capture':'No microphone found.','network':'Voice search needs an internet connection.'}[e.error];if(m)toast(m)};
+r.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Search by voice');$('q').placeholder=PH};
+try{r.start()}catch(e){rec=null}}
+if(SR)mic.onclick=voice;else mic.hidden=true;
+let taps=0,tapT;
+$('ttl').onclick=()=>{if(edit||dg.open)return;taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);if(taps>=10){taps=0;clearTimeout(tapT);login()}};
 setInterval(()=>{if(!edit&&!dg.open&&!document.hidden)boot()},60000);
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-const AK='1257283819';
-function chkHash(){if(location.hash==='#'+AK){history.replaceState(null,'',location.pathname+location.search);if(!edit)login()}}
-boot();chkHash();addEventListener('hashchange',chkHash);
+boot();

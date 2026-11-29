@@ -8,7 +8,6 @@
   "Softdrinks",
   "Plastic Cups (Fiesta)",
   "Plastic Packaging",
-  "Shampoo",
   "Toothpaste",
   "Sabon",
   "Candy",
@@ -1595,104 +1594,6 @@
    "n": "Drinking Straw",
    "w": null,
    "r": 19,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Head & Shoulders Pink",
-   "w": 85,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Head & Shoulders Green",
-   "w": 85,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Head & Shoulders Blue",
-   "w": 90,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Head & Shoulders Apple",
-   "w": 90,
-   "r": 10,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Palmolive Green",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Palmolive Violet",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Palmolive Pink",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Sunsilk Pink",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Sunsilk Violet",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Sunsilk Green",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Dove Blue",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Dove Pink",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Dove Yellow",
-   "w": 73,
-   "r": 9,
-   "t": ""
-  },
-  {
-   "c": "Shampoo",
-   "n": "Dove Green",
-   "w": 73,
-   "r": 9,
    "t": ""
   },
   {

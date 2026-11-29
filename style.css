@@ -47,3 +47,5 @@ dialog input:focus,dialog select:focus{border-color:var(--ac);outline:0}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:no-preference){#toast{transition:opacity .2s,transform .2s}}
 @media(max-width:480px){h1{font-size:24px}.grid{grid-template-columns:1fr}}
+
+#ttl{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:default}

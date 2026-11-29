@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e6b49"><title>Aiza’s Store Price List</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e6b49"><title>Aiza’s Store Price List</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="hin"><div><h1>Aiza’s Store</h1><p id="sub">Price list: wholesale at retail</p></div><div class="adm" id="adm"></div></div></header>
-<div class="bar"><input id="q" type="search" placeholder="Hanapin ang produkto…" autocomplete="off" aria-label="Hanapin ang produkto"><nav class="chips" id="chips" aria-label="Mga category"></nav></div>
+<header><div class="hin"><div><h1 id="ttl">Aiza’s Store</h1><p id="sub">Wholesale and retail prices</p></div><div class="adm" id="adm"></div></div></header>
+<div class="bar"><input id="q" type="search" placeholder="Search products…" autocomplete="off" aria-label="Search products"><nav class="chips" id="chips" aria-label="Categories"></nav></div>
 <div id="tools" hidden></div>
-<main id="list" aria-live="polite"><div class="empty">Naglo-load ng presyo…</div></main>
-<footer><p>“—” = walang nakasulat na presyo. “?” = malabo ang sulat, paki-check. Wholesale = kada pack/box. Retail = kada piraso.</p><button class="lnk" id="adl">Admin</button></footer>
+<main id="list" aria-live="polite"><div class="empty">Loading prices…</div></main>
+<footer><p>“—” = no price listed. “?” = handwriting unclear, please double-check. Wholesale = per pack/box. Retail = per piece.</p></footer>
 <dialog id="dg"></dialog><div id="toast" role="status"></div>
 <script src="script.js" defer></script></body></html>

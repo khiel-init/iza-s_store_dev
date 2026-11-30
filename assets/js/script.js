@@ -1,11 +1,20 @@
 'use strict';
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// Keep in sync with tools/check-data.js.
+const SMALL=new Set(['at','ng','sa','and','of','or','choco']);
+const titleCase=s=>s.trim().split(/\s+/).map((w,i)=>i&&SMALL.has(w.toLowerCase())?w.toLowerCase():w.replace(/\p{L}/u,c=>c.toUpperCase())).join(' ');
+const cleanName=s=>s.replace(/\s+/g,' ').trim();
 let S={cats:[],items:[]},cat='All',missingOnly=false,edit=false,dirty=false,busy=false,st='',sha=null,timer=null,etag=null,last='',tt;
 const GK='aiza_gh_v1',dg=$('dg'),missingBtn=$('missingPriceBtn');
 const sig=d=>JSON.stringify(d);
-const mon=v=>v==null||v===''?null:typeof v==='number'?'₱'+v.toLocaleString('en-PH',{minimumFractionDigits:v%1?2:0}):'₱'+String(v).replace(/ *\/ */g,' / ₱');
-const num=v=>{v=String(v).trim();return v===''?null:isNaN(v)?v:Number(v)};
+const mon=v=>v==null||v===''?null:typeof v==='number'?'₱'+v.toLocaleString('en-PH',{minimumFractionDigits:v%1?2:0}):/^\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)+$/.test(String(v).trim())?'₱'+String(v).trim().replace(/\s*\/\s*/g,' / ₱'):String(v);
+const num=v=>{
+v=String(v).trim();if(v==='')return null;
+if(/^\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)+$/.test(v))return v;
+if(v[0]==='₱')v=v.slice(1).trim();
+if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(v))return NaN;
+const n=Number(v.replace(/,/g,''));return Number.isFinite(n)?n:NaN};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---------- dialog helper ---------- */
@@ -37,13 +46,46 @@ d.onclick=()=>confirmDlg('Delete “'+it.n+'”?',()=>{S.items=S.items.filter(x=
 a.append(e,d);c.append(a)}
 return c}
 const words=t=>(String(t).toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
-const hit=(i,c,qw)=>{const w=new Set(words(i.n+' '+(i.t||'')+' '+c));return qw.every(x=>w.has(x))};
+const ALIAS={
+// Add search synonyms here as query: replacement entries; aliases are OR alternatives.
+coffee:'kape',yosi:'sigarilyo','cooking oil':'mantika','corned beef':'corn beef',kornbeef:'corn beef'
+};
+const hit=(i,c,qw,mode)=>{
+const h=i.n+' '+(i.t||'')+' '+c+' '+(i.a||''),w=words(h),compact=h.toLowerCase().replace(/\s+/g,'');
+if(!qw.length)return true;
+const aliases=Object.entries(ALIAS).map(([from,to])=>({from:words(from),to:words(to)})),variants=[qw];
+aliases.filter(a=>a.from.length>1).forEach(a=>{for(let n=0;n<=qw.length-a.from.length;n++)if(a.from.every((x,j)=>qw[n+j]===x))variants.push([...qw.slice(0,n),...a.to,...qw.slice(n+a.from.length)])});
+// Compact matching handles joined/split phrases, not incidental substrings inside a word.
+const compactMatch=(needle,tokens)=>{
+const start=compact.indexOf(needle);if(start<0)return false;if(tokens.length>1)return true;
+let pos=0;for(const x of h.toLowerCase()){if(/\s/.test(x)){if(pos>start&&pos<start+needle.length)return true}else pos++}return false
+};
+const choices=[];
+variants.forEach(v=>{
+let sets=[[]];
+v.forEach(x=>{
+const alts=[[x]];aliases.filter(a=>a.from.length===1&&a.from[0]===x).forEach(a=>alts.push(a.to));
+const next=[];sets.forEach(s=>alts.forEach(a=>next.push([...s,...a])));sets=next});
+choices.push(...sets)});
+return choices.some(v=>{
+const exact=v.every(x=>w.includes(x));
+if(mode==='exact')return exact;
+const spaced=compactMatch(v.join(''),v);
+return mode==='compact'?exact||spaced:v.every(x=>w.some(y=>y.startsWith(x)))||spaced
+})
+};
 function draw(keep){
 const q=$('q').value.trim().toLowerCase(),qw=words(q),L=$('list'),fr=document.createDocumentFragment();
 if(cat!=='All'&&!S.cats.includes(cat))cat='All';
+const search=(terms,mode)=>S.items.filter(i=>(!missingOnly||missingPrice(i))&&hit(i,i.c,terms,mode));
+// Prefer whole-word hits to keep established query results stable; use prefixes if none exist.
+let found=search(qw,'exact');
+if(found.length)found=[...new Set([...found,...search(qw,'compact')])];
+else found=search(qw,'prefix');
+if(!found.length&&qw.length){const v=vocab(),fixed=qw.map(x=>snap(x,v));if(fixed.some((x,n)=>x!==qw[n]))found=search(fixed,'prefix')}
 let any=false;
 S.cats.filter(c=>q||cat==='All'||c===cat).forEach(c=>{
-const its=S.items.filter(i=>i.c===c&&(!missingOnly||missingPrice(i))&&(!qw.length||hit(i,c,qw)));
+const its=found.filter(i=>i.c===c);
 if(!its.length&&!(edit&&!q&&!missingOnly))return;any=true;
 const s=el('section','cs'),h=el('div','hd'),t=el('h2',0,c);t.append(el('span','ct',its.length));h.append(t);
 if(edit&&!q){const b=el('div','acts'),r=el('button','mini','Rename'),d=el('button','mini dl','Delete');
@@ -81,16 +123,18 @@ dlg(isNew?'Add product':'Edit product',[
 {k:'w',l:'Wholesale (per pack/box)',v:it&&it.w,ph:'e.g. 120',im:'decimal'},
 {k:'r',l:'Retail (per piece)',v:it&&it.r,ph:'e.g. 6',im:'decimal'},
 {k:'t',l:'Note (optional)',v:it&&it.t}],isNew?'Add product':'Save',I=>{
-const n=I.n.value.trim();if(!n)return 'Please enter a product name.';
+const n=cleanName(I.n.value);if(!n)return 'Please enter a product name.';
 const c=I.c.value,w=num(I.w.value),r=num(I.r.value);
+if(Number.isNaN(w)||Number.isNaN(r))return 'Enter a valid price (numbers only).';
 if([w,r].some(x=>typeof x==='number'&&x<0))return 'Prices can’t be negative.';
-if(S.items.some(x=>x!==it&&x.c===c&&x.n.toLowerCase()===n.toLowerCase()))return 'This product already exists in this category.';
-const v={c,n,w,r,t:I.t.value.trim()};
+if(S.items.some(x=>x!==it&&x.c===c&&cleanName(x.n).toLowerCase()===n.toLowerCase()))return 'This product already exists in this category.';
+const v={c,n,w,r,t:cleanName(I.t.value)};
 if(isNew){S.items.unshift(v);if(cat!=='All')cat=c}else Object.assign(it,v);
 mark();draw();toast(isNew?'Product added':'Product updated')})}
 function catDlg(old){
 dlg(old?'Rename category':'Add category',[{k:'n',l:'Category name',v:old,ph:'e.g. Drinks'}],old?'Save':'Add category',I=>{
-const n=I.n.value.trim();if(!n)return 'Please enter a category name.';
+if(!I.n.value.trim())return 'Please enter a category name.';
+const n=titleCase(I.n.value);
 if(S.cats.some(c=>c!==old&&c.toLowerCase()===n.toLowerCase()))return 'This category already exists.';
 if(old){if(n===old)return;S.cats=S.cats.map(c=>c===old?n:c);S.items.forEach(i=>{if(i.c===old)i.c=n});if(cat===old)cat=n}
 else{S.cats.push(n);cat=n}

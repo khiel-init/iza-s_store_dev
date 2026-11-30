@@ -1,7 +1,7 @@
 {
  "cats": [
   "Kape",
-  "Gatas at Choco Drinks",
+  "Gatas at choco Drinks",
   "Biscuits",
   "Tinapay at Snacks",
   "Sangkap at Grocery",
@@ -14,11 +14,11 @@
   "Noodles",
   "Dishwashing & Cleaning",
   "Personal Care",
-  "sigarilyo",
-  "alak",
-  "frozen",
-  "delata",
-  "hair product"
+  "Sigarilyo",
+  "Alak",
+  "Frozen",
+  "Delata",
+  "Hair Product"
  ],
  "items": [
   {
@@ -43,14 +43,14 @@
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "gin (4x4)",
    "w": 142,
    "r": 155,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "gin (bilog)",
    "w": 70,
    "r": 85,
@@ -92,70 +92,70 @@
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "keratin gold",
    "w": 80,
    "r": 9,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "cream silk (keratin: gold pink)",
    "w": 78,
    "r": 9,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "cream silk (twin pack: green pink)",
    "w": 116,
    "r": 10,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "cream silk (single: green pink blue)",
    "w": 85,
    "r": 9,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "dove conditioner (blue pink green gold)",
    "w": 91,
    "r": 9,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "dove shampoo (blue pink yellow green)",
    "w": 73,
    "r": 8,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "sunsilk (pink violet green)",
    "w": 73,
    "r": 9,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "palmolive (green violet pink)",
    "w": 73,
    "r": 9,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "head and shoulder (blue / apple)",
    "w": 90,
    "r": 9,
    "t": ""
   },
   {
-   "c": "hair product",
+   "c": "Hair Product",
    "n": "head and shoulder (pink / green)",
    "w": 85,
    "r": 9,
@@ -218,378 +218,371 @@
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "cdo karne norte (150g)",
    "w": 39,
    "r": 41,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "century tuna hot and spicy (155g)",
    "w": 40,
    "r": 43,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "argentina corn beef (100g)",
    "w": 31,
    "r": 34,
    "t": ""
   },
   {
-   "c": "delata",
-   "n": "san marino yellow  (180g)",
+   "c": "Delata",
+   "n": "san marino yellow (180g)",
    "w": 52,
    "r": 55,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "san marino yellow (150g)",
    "w": 42,
    "r": 45,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "san marino yellow (85g)",
    "w": 33,
    "r": 35,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "san marino red (180g)",
    "w": 52,
    "r": 55,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "san marino red (150g)",
    "w": 42,
    "r": 45,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "san marino red (85g)",
    "w": 33,
    "r": 35,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "century tuna hot and spicy (180g)",
    "w": 50,
    "r": 53,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "century tuna hot and spicy (95g)",
    "w": 32,
    "r": 35,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "century tuna flakes and oil (180g)",
    "w": 49,
    "r": 52,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "century tuna flakes and oil (155g)",
    "w": 39,
    "r": 42,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "century tuna flakes and oil (95g)",
    "w": 31,
    "r": 34,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "purefoods luncheon meat (230g)",
    "w": null,
    "r": 98,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "purefoods luncheon meat chinese style (350g)",
    "w": null,
    "r": 91,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "cdo luncheon meat (350g)",
    "w": null,
    "r": 90,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "cdo luncheon meat (165g)",
    "w": null,
    "r": 46,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "argentina beef loaf 250g",
    "w": 36,
    "r": 40,
    "t": ""
   },
   {
-   "c": "delata",
-   "n": "argentina beef loaf  (150g)",
+   "c": "Delata",
+   "n": "argentina beef loaf (150g)",
    "w": 23,
    "r": 27,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "argentina meatloaf (250g)",
    "w": 38,
    "r": 40,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "argentina meatloaf (170g)",
    "w": 27,
    "r": 30,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "argentina meatloaf (100g)",
    "w": 22,
    "r": 25,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "purefoods corn beef (210g)",
    "w": null,
    "r": 124,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "purefoods corn beef (150g)",
    "w": null,
    "r": 87,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "argentina corn beef (260g)",
    "w": 62,
    "r": 65,
    "t": ""
   },
   {
-   "c": "delata",
-   "n": "argentina corn beef  (150g)",
+   "c": "Delata",
+   "n": "argentina corn beef (150g)",
    "w": 39,
    "r": 41,
    "t": ""
   },
   {
-   "c": "delata",
+   "c": "Delata",
    "n": "cdo karne norte (100g)",
    "w": 23,
    "r": 25,
    "t": ""
   },
   {
-   "c": "delata",
-   "n": "cdo kerne norte (150g)",
-   "w": 32,
-   "r": 35,
-   "t": ""
-  },
-  {
-   "c": "delata",
+   "c": "Delata",
    "n": "cdo karne norte (260g)",
    "w": 56,
    "r": 56,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "siomai",
    "w": null,
    "r": 95,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "footlong",
    "w": null,
    "r": 15,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "bossing cheesedog kingsize",
    "w": 185,
    "r": 12,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "tj hot dog regular",
    "w": 200,
    "r": 10,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "tj hotdog jumbo",
    "w": 200,
    "r": 15,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "cdo idol cheese dog regular (10pcs)",
    "w": null,
    "r": 75,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "bulogna pork hamonado (225g)",
    "w": null,
    "r": 50,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "pork sisig (250g)",
    "w": null,
    "r": 95,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "cdo crispy burger (228g)",
    "w": null,
    "r": 85,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "pampanga's best sweet ham (250g)",
    "w": null,
    "r": 85,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "cdo sweet ham (250g)",
    "w": null,
    "r": 100,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "purefoods nuggets (135g)",
    "w": null,
    "r": 85,
    "t": ""
   },
   {
-   "c": "frozen",
+   "c": "Frozen",
    "n": "tocino (225g)",
    "w": null,
    "r": 85,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "pilsen",
    "w": null,
    "r": 145,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "red horse (500ml)",
    "w": null,
    "r": 90,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "red horse (litro)",
    "w": null,
    "r": 145,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "emperador double lights (1L)",
    "w": null,
    "r": 210,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "emperador lights (1L)",
    "w": null,
    "r": 200,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "emperador double lights (750ml)",
    "w": null,
    "r": null,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "emperador light (750ml)",
    "w": null,
    "r": null,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "fundador super special (1L)",
    "w": null,
    "r": 310,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "alfonso light (1L)",
    "w": 3300,
    "r": 310,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "CLVB (1L)",
    "w": null,
    "r": 180,
    "t": ""
   },
   {
-   "c": "alak",
+   "c": "Alak",
    "n": "CLVB (1.5L)",
    "w": null,
    "r": 225,
@@ -820,42 +813,42 @@
    "t": ""
   },
   {
-   "c": "sigarilyo",
+   "c": "Sigarilyo",
    "n": "marlboro (all variants)",
    "w": 180,
    "r": 11,
    "t": ""
   },
   {
-   "c": "sigarilyo",
+   "c": "Sigarilyo",
    "n": "camel (red / lights)",
    "w": 148,
    "r": 8,
    "t": ""
   },
   {
-   "c": "sigarilyo",
+   "c": "Sigarilyo",
    "n": "fortune (green)",
    "w": 168,
    "r": 9,
    "t": ""
   },
   {
-   "c": "sigarilyo",
+   "c": "Sigarilyo",
    "n": "chesterfield (green)",
    "w": 148,
    "r": 9,
    "t": ""
   },
   {
-   "c": "sigarilyo",
+   "c": "Sigarilyo",
    "n": "mighty (green)",
    "w": 168,
    "r": 9,
    "t": ""
   },
   {
-   "c": "sigarilyo",
+   "c": "Sigarilyo",
    "n": "winston",
    "w": null,
    "r": null,
@@ -968,7 +961,7 @@
   },
   {
    "c": "Personal Care",
-   "n": "femme bathroom tissue                              (150 ppulls • 300 sheet)",
+   "n": "femme bathroom tissue (150 pulls • 300 sheet)",
    "w": null,
    "r": null,
    "t": ""
@@ -1184,77 +1177,77 @@
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Bear Brand Choco",
    "w": 92,
    "r": 13,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Bear Brand Swak Milk",
    "w": 90,
    "r": 13,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Birch Tree Choco (Single)",
    "w": 82,
    "r": 13,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Birch Tree Milk (Single)",
    "w": 76,
    "r": 13,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Birch Tree Twin",
    "w": 125,
    "r": 18,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Champion Single",
    "w": 101,
    "r": null,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Champion Twin",
    "w": 138,
    "r": 20,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Energen Choco (Single)",
    "w": 105,
    "r": 15,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Energen Vanilla (Single)",
    "w": 105,
    "r": 15,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Milo (Single)",
    "w": 107,
    "r": 13,
    "t": ""
   },
   {
-   "c": "Gatas at Choco Drinks",
+   "c": "Gatas at choco Drinks",
    "n": "Milo (Twin)",
    "w": null,
    "r": null,
@@ -1677,14 +1670,14 @@
    "c": "Candy",
    "n": "Snowbear 100pcs",
    "w": null,
-   "r": "5 3pcs",
+   "r": 5,
    "t": ""
   },
   {
    "c": "Candy",
    "n": "Snowbear 50pcs",
    "w": 67,
-   "r": "5 3pcs",
+   "r": 5,
    "t": ""
   },
   {

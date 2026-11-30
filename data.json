@@ -32,8 +32,8 @@
    "c": "Sangkap at Grocery",
    "n": "mantika (12pcs)",
    "w": null,
-   "r": null,
-   "t": ""
+   "r": 40,
+   "t": "kalahati 20₱"
   },
   {
    "c": "Sangkap at Grocery",
@@ -1096,7 +1096,7 @@
    "c": "Kape",
    "n": "Greatest Choco",
    "w": 127,
-   "r": 19,
+   "r": 16,
    "t": ""
   },
   {
@@ -1180,7 +1180,7 @@
    "c": "Kape",
    "n": "Nescafe Stick 48s",
    "w": 149,
-   "r": null,
+   "r": 5,
    "t": ""
   },
   {

@@ -250,4 +250,109 @@ v.playsInline=true;v.muted=true;v.hidden=true;rd.id='rd';inp.placeholder='Type o
 let lc='',lt=0;
 const got=(c,f)=>{c=String(c).trim();if(!c)return;const n=Date.now();if(!f&&c===lc&&n-lt<2000)return;lc=c;lt=n;beep();onCode(c,out)};
 go.onclick=()=>{lc='';got(inp.value);inp.value='';inp.focus()};
+inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(nc function chk(p){try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+const salt=new Uint8Array(PW.s.match(/../g).map(x=>parseInt(x,16)));
+return hx(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:PW.n},k,256))===PW.h}catch(e){return false}}
+const cfgGet=()=>{try{return JSON.parse(localStorage.getItem(GK))}catch(e){return null}};
+const b64=s=>btoa(unescape(encodeURIComponent(s))),unb=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const url=c=>'https://api.github.com/repos/'+c.repo+'/contents/data.json';
+const hdr=c=>({Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'});
+async function ghGet(c){const r=await fetch(url(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:hdr(c)});
+if(!r.ok)throw new Error(r.status);const j=await r.json();sha=j.sha;const d=JSON.parse(unb(j.content));
+if(!Array.isArray(d.cats)||!Array.isArray(d.items))throw new Error('data.json');return d}
+async function ghPut(c,out,retry){
+const r=await fetch(url(c),{method:'PUT',headers:{...hdr(c),'Content-Type':'application/json'},body:JSON.stringify({message:'Update prices',content:b64(JSON.stringify(out,null,1)),sha,branch:c.branch})});
+if((r.status===409||r.status===422)&&!retry){const g=await fetch(url(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:hdr(c)});sha=(await g.json()).sha;return ghPut(c,out,1)}
+if(!r.ok)throw new Error(r.status);sha=(await r.json()).content.sha}
+const mark=()=>{dirty=true;st='Saving…';adm();clearTimeout(timer);timer=setTimeout(flush,1200)};
+async function flush(){const c=cfgGet();if(!c)return;busy=true;adm();
+const out={cats:S.cats,items:S.items.filter(i=>i.n)};
+try{await ghPut(c,out);dirty=false;st='Saved';last=sig(out)}catch(e){st='Couldn’t save ('+e.message+')'}
+busy=false;adm()}
+async function done(){clearTimeout(timer);if(dirty)await flush();if(dirty)return;edit=false;st='';draw();adm();toast('Editing finished')}
+function adm(){const a=$('adm');a.replaceChildren();if(!edit)return;
+a.append(el('span','st',st||'Edit mode'));
+const d=el('button','btn pri','Done'),s=el('button','btn','⚙');d.disabled=busy;d.onclick=done;
+s.title='GitHub settings';s.setAttribute('aria-label','GitHub settings');s.onclick=connect;a.append(d,s)}
+const rp=(()=>{const h=location.hostname;return h.endsWith('.github.io')?h.split('.')[0]+'/'+(location.pathname.split('/')[1]||h):''})();
+function connect(){const c=cfgGet()||{};
+dlg('Connect to GitHub',[{p:'You only need to do this once. The token is saved in this browser only, not on the website.'},
+{k:'r',l:'Repo',ph:'owner/repo',v:c.repo||rp},{k:'b',l:'Branch',ph:'main',v:c.branch||'main'},{k:'t',l:'GitHub token',type:'password'}],'Connect',async I=>{
+const n={repo:I.r.value.trim(),branch:I.b.value.trim()||'main',token:I.t.value.trim()};
+if(!/^[^/\s]+\/[^/\s]+$/.test(n.repo))return 'Enter the repo as owner/repo.';
+if(!n.token)return 'Enter your GitHub token.';
+try{S=await ghGet(n)}catch(e){return 'Couldn’t connect ('+e.message+'). Check the repo, branch and token.'}
+localStorage.setItem(GK,JSON.stringify(n));edit=true;last=sig(S);draw();adm()})}
+function login(){
+dlg('Admin access',[{k:'p',l:'Secret key',type:'password'}],'Enter',async I=>{
+if(!await chk(I.p.value))return 'Incorrect secret key.';
+const c=cfgGet();if(!c){connect();return}
+try{S=await ghGet(c);last=sig(S);st=''}catch(e){st='Couldn’t load ('+e.message+')'}
+edit=true;draw();adm()})}
+
+/* ---------- load + refresh ---------- */
+function apply(d){if(!d||!Array.isArray(d.items)||!Array.isArray(d.cats)||edit||dirty||dg.open||sc.open)return;
+const s=sig(d);if(s===last)return;last=s;S=d;draw()}
+async function boot(){
+if(!last){try{apply(await(await fetch('data.json',{cache:'no-cache'})).json())}catch(e){if(!last)$('list').replaceChildren(el('div','empty','Couldn’t load the price list. Please try refreshing the page.'))}}
+if(rp){try{const r=await fetch('https://api.github.com/repos/'+rp+'/contents/data.json',{headers:{Accept:'application/vnd.github.raw+json',...(etag?{'If-None-Match':etag}:{})}});
+if(r.ok){etag=r.headers.get('ETag');apply(await r.json())}}catch(e){}}}
+let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>draw(1),100)};
+
+/* ---------- voice search ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('mic'),PH=$('q').placeholder;
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const vocab=()=>{const v=new Set();S.items.forEach(i=>words(i.n+' '+(i.t||'')+' '+i.c).forEach(w=>v.add(w)));S.cats.forEach(c=>words(c).forEach(w=>v.add(w)));return v};
+const ky=w=>w.replace(/ph/g,'f').replace(/ck/g,'k').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
+const snap=(w,v)=>{if(v.has(w)||w.length<3||/\d/.test(w))return w;const lim=w.length<=4?1:2,kw=ky(w);let b=w,bd=lim+1;v.forEach(x=>{if(Math.abs(x.length-w.length)>lim)return;const d=Math.min(lev(w,x),lev(kw,ky(x)));if(d<bd){bd=d;b=x}});return b};
+const pick=(alts,v)=>{let best=[],bs=-1;alts.forEach((t,k)=>{const w=words(t),n=w.filter(x=>v.has(x)).length,s=w.length?n/w.length*100+n-k*.5:-1;if(s>bs){bs=s;best=w}});return best.map(w=>snap(w,v)).join(' ')};
+let rec=null;
+function voice(){
+if(rec){try{rec.stop()}catch(e){}return}
+const r=new SR();rec=r;r.lang='en-PH';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+r.onstart=()=>{$('q').value='';draw(1);mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');$('q').placeholder='Listening…'};
+r.onresult=e=>{const res=e.results[e.results.length-1];
+if(res.isFinal){const alts=Array.from(res).map(a=>a.transcript);$('q').value=pick(alts,vocab())||alts[0].trim()}
+else $('q').value=res[0].transcript;
+draw(1)};
+r.onerror=e=>{const m={'not-allowed':'Microphone access is blocked. Please allow it in your browser settings.','service-not-allowed':'Microphone access is blocked. Please allow it in your browser settings.','no-speech':'I didn’t hear anything. Tap the mic and try again.','audio-capture':'No microphone found.','network':'Voice search needs an internet connection.'}[e.error];if(m)toast(m)};
+r.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Search by voice');$('q').placeholder=PH};
+try{r.start()}catch(e){rec=null}}
+if(SR)mic.onclick=voice;else mic.hidden=true;
+let taps=0,tapT;
+$('ttl').onclick=()=>{if(lp){lp=0;return}if(edit||dg.open||sc.open)return;taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);if(taps>=10){taps=0;clearTimeout(tapT);login()}};
+/* ---------- barcode scanner (hold the “A” in the title) + barcode setup ---------- */
+const bnorm=c=>{c=String(c||'').trim();return/^\d+$/.test(c)?c.replace(/^0+/,''):c.toUpperCase()};
+const raw=i=>String(i.b||'').split(/[\s,;]+/).filter(Boolean);
+const byCode=c=>{c=bnorm(c);return c?S.items.find(i=>raw(i).some(x=>bnorm(x)===c)):null};
+const sc=el('dialog','sc');document.body.append(sc);
+let cam=null,lp=0,lpT,ac=null;
+function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator();o.frequency.value=880;o.connect(ac.destination);o.start();o.stop(ac.currentTime+.1)}catch(e){}if(navigator.vibrate)navigator.vibrate(40)}
+function stopCam(){if(!cam)return;clearInterval(cam.t);if(cam.s)cam.s.getTracks().forEach(t=>t.stop());if(cam.h)cam.h.stop().catch(()=>{});cam=null}
+sc.onclose=()=>{stopCam();sc.classList.remove('pos')};sc.onclick=e=>{if(e.target===sc)sc.close()};
+async function fromFile(f,rd,out,got){
+out.textContent='Reading barcode…';
+try{let code='';
+if('BarcodeDetector'in window){try{const b=await new BarcodeDetector().detect(await createImageBitmap(f));if(b.length)code=b[0].rawValue}catch(e){}}
+if(!code){await loadLib();const h=new Html5Qrcode(rd.id);try{code=await h.scanFile(f,false)}finally{try{h.clear()}catch(e){}}}
+got(code,1)}
+catch(e){out.textContent='No barcode found in the photo. Try again: closer, steady and well lit.'}}
+const loadLib=()=>window.Html5Qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+async function startCam(v,rd,got,out){
+const me=cam={};
+if('BarcodeDetector'in window){try{const d=new BarcodeDetector(),s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+if(cam!==me){s.getTracks().forEach(t=>t.stop());return}
+me.s=s;v.srcObject=s;v.hidden=false;await v.play();
+me.t=setInterval(async()=>{try{const b=await d.detect(v);if(b.length)got(b[0].rawValue)}catch(e){}},250);return}
+catch(e){if(cam!==me)return;if(e&&e.name==='NotAllowedError'){out.textContent='Camera is blocked. Allow it in your browser settings, or tap “Take photo of barcode”.';return}}}
+try{await loadLib();if(cam!==me)return;const h=new Html5Qrcode(rd.id);me.h=h;
+await h.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:150}},got)}
+catch(e){if(cam===me)out.textContent='Live camera isn’t available here. Tap “Take photo of barcode” to use your phone’s camera.'}}
+function scanner(title,onCode,hint){
+stopCam();sc.replaceChildren();
+const v=el('video','cv'),rd=el('div','rd'),out=el('div','so',hint||'Point the camera at a barcode, or type it below.'),inp=el('input'),go=el('button','btn pri','OK'),row=el('div','mr'),bt=el('div','btns'),cl=el('button','btn','Close'),ph=el('button','btn pri ph','📷 Take photo of barcode'),fi=el('input');
+v.playsInline=true;v.muted=true;v.hidden=true;rd.id='rd';inp.placeholder='Type or scan code (USB scanner)';inp.autocomplete='off';
+let lc='',lt=0;
+const got=(c,f)=>{c=String(c).trim();if(!c)return;const n=Date.now();if(!f&&c===lc&&n-lt<2000)return;lc=c;lt=n;beep();onCode(c,out)};
+go.onclick=()=>{lc='';got(inp.value);inp.value='';inp.focus()};
 inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(

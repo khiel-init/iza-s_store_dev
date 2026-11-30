@@ -1,8 +1,8 @@
 'use strict';
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let S={cats:[],items:[]},cat='All',edit=false,dirty=false,busy=false,st='',sha=null,timer=null,etag=null,last='',tt;
-const GK='aiza_gh_v1',dg=$('dg');
+let S={cats:[],items:[]},cat='All',missingOnly=false,edit=false,dirty=false,busy=false,st='',sha=null,timer=null,etag=null,last='',tt;
+const GK='aiza_gh_v1',dg=$('dg'),missingBtn=$('missingPriceBtn');
 const sig=d=>JSON.stringify(d);
 const mon=v=>v==null||v===''?null:typeof v==='number'?'₱'+v.toLocaleString('en-PH',{minimumFractionDigits:v%1?2:0}):'₱'+String(v).replace(/ *\/ */g,' / ₱');
 const num=v=>{v=String(v).trim();return v===''?null:isNaN(v)?v:Number(v)};
@@ -28,6 +28,7 @@ const confirmDlg=(m,fn)=>dlg('Are you sure?',[{p:m}],'Delete',()=>{fn()},1);
 
 /* ---------- list ---------- */
 const price=(c,l,v)=>{const d=el('div','pr '+c),m=mon(v);d.append(el('small',0,l),el('b',m?'':'na',m||'—'));return d};
+const missingPrice=i=>i.w==null||i.w===''||i.r==null||i.r==='';
 function card(it){const c=el('article','card'),t=el('div');t.append(el('div','n',it.n));if(it.t)t.append(el('div','nt',it.t));
 const p=el('div','pp');p.append(price('w','Wholesale',it.w),price('r','Retail',it.r));c.append(t,p);
 if(edit){const a=el('div','acts'),e=el('button','mini','Edit'),d=el('button','mini dl','Delete');
@@ -42,8 +43,8 @@ const q=$('q').value.trim().toLowerCase(),qw=words(q),L=$('list'),fr=document.cr
 if(cat!=='All'&&!S.cats.includes(cat))cat='All';
 let any=false;
 S.cats.filter(c=>q||cat==='All'||c===cat).forEach(c=>{
-const its=S.items.filter(i=>i.c===c&&(!qw.length||hit(i,c,qw)));
-if(!its.length&&!(edit&&!q))return;any=true;
+const its=S.items.filter(i=>i.c===c&&(!missingOnly||missingPrice(i))&&(!qw.length||hit(i,c,qw)));
+if(!its.length&&!(edit&&!q&&!missingOnly))return;any=true;
 const s=el('section','cs'),h=el('div','hd'),t=el('h2',0,c);t.append(el('span','ct',its.length));h.append(t);
 if(edit&&!q){const b=el('div','acts'),r=el('button','mini','Rename'),d=el('button','mini dl','Delete');
 r.onclick=()=>catDlg(c);
@@ -55,15 +56,20 @@ if(!its.length)s.append(el('div','empty sm','No products here yet. Tap “+ Add 
 else{const g=el('div','grid');its.forEach(i=>g.append(card(i)));s.append(g)}
 fr.append(s)});
 L.replaceChildren(fr);
-if(!any)L.append(el('div','empty',q?'No results for “'+$('q').value.trim()+'”. Try a different word.':'No products yet.'));
+if(!any)L.append(el('div','empty',q?'No results for “'+$('q').value.trim()+'”. Try a different word.':missingOnly?'No products with missing prices.':'No products yet.'));
+const missingCount=S.items.filter(missingPrice).length;
+missingBtn.textContent='Missing price ('+missingCount+')';missingBtn.setAttribute('aria-pressed',String(missingOnly));
 if(keep)return;
 const cf=document.createDocumentFragment();
 ['All',...S.cats].forEach(c=>{const b=el('button','chip'+(c===cat?' on':''),c);b.onclick=()=>{cat=c;draw();const o=document.querySelector('.chip.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})};cf.append(b)});
+$('chips').setAttribute('aria-label','Categories');
 $('chips').replaceChildren(cf);
 $('sub').textContent=S.items.length?S.items.length+' products in '+S.cats.length+' categories':'Wholesale and retail prices';
 const tl=$('tools');tl.replaceChildren();tl.hidden=!edit;
 if(edit){const a=el('button','btn pri','+ Add product'),b=el('button','btn','+ Add category');
 a.onclick=()=>prodDlg();b.onclick=()=>catDlg();tl.append(a,b)}}
+missingBtn.title='Show products missing a wholesale or retail price';
+missingBtn.onclick=()=>{missingOnly=!missingOnly;draw()};
 
 /* ---------- add / edit forms ---------- */
 function prodDlg(it){

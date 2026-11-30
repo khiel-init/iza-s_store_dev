@@ -11,6 +11,8 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1
 #sub{margin:4px 0 0;font-size:14px;opacity:.85}
 .adm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.adm .st{font-size:13px;opacity:.9}
 .adm .btn{border-color:#ffffff99;color:#fff;padding:7px 14px}.adm .btn.pri{background:#fff;border-color:#fff;color:#0a5237}.adm :focus-visible{outline-color:#fff}
+.hin>.hfilter{background:#fff;border-color:#fff;color:#0a5237;padding:7px 14px}
+.hin>.hfilter[aria-pressed=true]{background:transparent;border-color:#ffffff99;color:#fff}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-top:12px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
 #q{width:100%;padding:11px 14px;font:inherit;font-size:16px;border:1.5px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx)}
 #q:focus{border-color:var(--ac);outline:0}

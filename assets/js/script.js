@@ -5,7 +5,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const SMALL=new Set(['at','ng','sa','and','of','or','choco']);
 const titleCase=s=>s.trim().split(/\s+/).map((w,i)=>i&&SMALL.has(w.toLowerCase())?w.toLowerCase():w.replace(/\p{L}/u,c=>c.toUpperCase())).join(' ');
 const cleanName=s=>s.replace(/\s+/g,' ').trim();
-let S={cats:[],items:[]},cat='All',missingOnly=false,edit=false,dirty=false,busy=false,st='',sha=null,timer=null,etag=null,last='',tt;
+let S={cats:[],items:[]},cat='All',missingOnly=false,edit=false,dirty=false,busy=false,st='',sha=null,timer=null,etag=null,last='',tt,ver=0,q=Promise.resolve(),base='';
 const GK='aiza_gh_v1',dg=$('dg'),missingBtn=$('missingPriceBtn');
 const sig=d=>JSON.stringify(d);
 const mon=v=>v==null||v===''?null:typeof v==='number'?'₱'+v.toLocaleString('en-PH',{minimumFractionDigits:v%1?2:0}):/^\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)+$/.test(String(v).trim())?'₱'+String(v).trim().replace(/\s*\/\s*/g,' / ₱'):String(v);
@@ -152,15 +152,28 @@ const url=c=>'https://api.github.com/repos/'+c.repo+'/contents/data.json';
 const hdr=c=>({Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'});
 async function ghGet(c){const r=await fetch(url(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:hdr(c)});
 if(!r.ok)throw new Error(r.status);const j=await r.json();sha=j.sha;const d=JSON.parse(unb(j.content));
-if(!Array.isArray(d.cats)||!Array.isArray(d.items))throw new Error('data.json');return d}
+if(!Array.isArray(d.cats)||!Array.isArray(d.items))throw new Error('data.json');base=norm(d);return d}
+const norm=d=>sig({cats:d.cats,items:d.items});
 async function ghPut(c,out,retry){
 const r=await fetch(url(c),{method:'PUT',headers:{...hdr(c),'Content-Type':'application/json'},body:JSON.stringify({message:'Update prices',content:b64(JSON.stringify(out,null,1)),sha,branch:c.branch})});
-if((r.status===409||r.status===422)&&!retry){const g=await fetch(url(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:hdr(c)});sha=(await g.json()).sha;return ghPut(c,out,1)}
-if(!r.ok)throw new Error(r.status);sha=(await r.json()).content.sha}
-const mark=()=>{dirty=true;st='Saving…';adm();clearTimeout(timer);timer=setTimeout(flush,1200)};
-async function flush(){const c=cfgGet();if(!c)return;busy=true;adm();
-const out={cats:S.cats,items:S.items.filter(i=>i.n)};
-try{await ghPut(c,out);dirty=false;st='Saved';last=sig(out)}catch(e){st='Couldn’t save ('+e.message+')'}
+if((r.status===409||r.status===422)&&!retry){
+const g=await fetch(url(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:hdr(c)});
+if(!g.ok)throw new Error(g.status);
+const j=await g.json();
+// Someone else changed data.json since we loaded it: don't overwrite their changes.
+let remote;try{remote=JSON.parse(unb(j.content))}catch(e){throw new Error('data.json')}
+if(norm(remote)!==base)throw new Error('conflict');
+sha=j.sha;return ghPut(c,out,1)}
+if(!r.ok)throw new Error(r.status);sha=(await r.json()).content.sha;base=norm(out)}
+const mark=()=>{dirty=true;ver++;st='Saving…';adm();clearTimeout(timer);timer=setTimeout(flush,1200)};
+// Saves run one at a time; edits made during a save keep dirty=true and are saved right after.
+const flush=()=>q=q.then(run);
+async function run(){
+if(!dirty)return;const c=cfgGet();
+if(!c){st='Not connected to GitHub';adm();return}
+const v=ver,out={cats:S.cats,items:S.items.filter(i=>i.n)};busy=true;adm();
+try{await ghPut(c,out);last=sig(out);if(v===ver){dirty=false;st='Saved'}}
+catch(e){st=e.message==='conflict'?'Changed on another device — reload to get the latest':'Couldn’t save ('+e.message+')'}
 busy=false;adm()}
 async function done(){clearTimeout(timer);if(dirty)await flush();if(dirty)return;edit=false;st='';draw();adm();toast('Editing finished')}
 function adm(){const a=$('adm');a.replaceChildren();if(!edit)return;
@@ -217,3 +230,4 @@ $('ttl').onclick=()=>{if(edit||dg.open)return;taps++;clearTimeout(tapT);tapT=set
 setInterval(()=>{if(!edit&&!dg.open&&!document.hidden)boot()},60000);
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 boot();
+  

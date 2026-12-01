@@ -2050,8 +2050,11 @@
    "c": "Noodles",
    "n": "Lucky Me Laboyo",
    "w": null,
-   "r": 13,
-   "t": "1 pc"
+   "r": 15,
+   "t": "",
+   "b": [
+    "4807770272097"
+   ]
   },
   {
    "c": "Noodles",

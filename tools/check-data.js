@@ -41,6 +41,7 @@ return a===b
 };
 const zeroPrice=v=>typeof v==='number'?v===0:typeof v==='string'&&v.split('/').some(x=>Number(x.trim())===0);
 const seen=new Set();
+const codes=new Map();
 
 items.forEach((item,index)=>{
 const label=`items[${index}]`;
@@ -50,6 +51,8 @@ else if(!catSet.has(item.c))errors.push(`${label} category "${item.c}" is not in
 if(typeof item.n!=='string'||!item.n)errors.push(`${label} is missing a valid n name.`);
 if(typeof item.t!=='string')errors.push(`${label} t note must be a string.`);
 if(item.a!=null&&typeof item.a!=='string')errors.push(`${label} a aliases must be a string when present.`);
+if(item.b!=null&&(!Array.isArray(item.b)||item.b.some(x=>typeof x!=='string'||!x.trim())))errors.push(`${label} b barcodes must be an array of non-empty strings when present.`);
+else if(Array.isArray(item.b))item.b.forEach(code=>{const k=code.replace(/[\s-]/g,'').replace(/^(\d{12})$/,'0$1');if(codes.has(k)&&codes.get(k)!==label)errors.push(`${label} barcode ${code} is already used by ${codes.get(k)}.`);codes.set(k,label)});
 ['w','r'].forEach(key=>{
 if(!validPrice(item[key]))errors.push(`${label} ${key} must be a non-negative number, null, or "n / n" string.`);
 });
@@ -112,3 +115,4 @@ if(warnings.length){console.log('Warnings:');warnings.forEach(w=>console.log(`- 
 if(errors.length){console.error('Errors:');errors.forEach(e=>console.error(`- ${e}`))}
 else console.log('Structural check: OK.');
 process.exitCode=errors.length?1:0;
+  

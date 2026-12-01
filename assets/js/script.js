@@ -15,6 +15,12 @@ if(/^\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)+$/.test(v))return v;
 if(v[0]==='₱')v=v.slice(1).trim();
 if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(v))return NaN;
 const n=Number(v.replace(/,/g,''));return Number.isFinite(n)?n:NaN};
+// Barcodes: a product can have several (pack/box and single piece usually differ). Stored as item.b = ['480...', ...]
+const bc=s=>{s=String(s).replace(/[\s-]/g,'');return /^\d{12}$/.test(s)?'0'+s:s}; // UPC-A is EAN-13 with a leading 0
+const bcs=i=>[].concat(i.b||[]).map(String);
+const parseCodes=s=>[...new Set(String(s).split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean))];
+const byCode=code=>S.items.find(i=>bcs(i).some(b=>bc(b)===bc(code)));
+const addCode=(inp,code)=>{const l=parseCodes(inp.value);if(!l.some(x=>bc(x)===bc(code)))l.push(code);inp.value=l.join(', ')};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---------- dialog helper ---------- */
@@ -25,7 +31,8 @@ fields.forEach(x=>{if(x.p){f.append(el('p',0,x.p));return}
 const l=el('label',0,x.l);let i;
 if(x.opts){i=el('select');x.opts.forEach(o=>{const op=el('option',0,o);op.value=o;i.append(op)})}
 else{i=el('input');i.type=x.type||'text';i.placeholder=x.ph||'';if(x.im)i.inputMode=x.im}
-i.value=x.v==null?'':x.v;i.autocomplete='off';ins[x.k]=i;l.append(i);f.append(l)});
+i.value=x.v==null?'':x.v;i.autocomplete='off';ins[x.k]=i;
+if(x.scan){const rw=el('div','brow'),sb=el('button','btn','Scan');sb.type='button';sb.onclick=()=>x.scan(i);rw.append(i,sb);l.append(rw)}else l.append(i);f.append(l)});
 const row=el('div','btns'),no=el('button','btn','Cancel'),ok=el('button','btn '+(danger?'danger':'pri'),okTxt);
 no.type='button';no.onclick=()=>dg.close();row.append(no,ok);f.append(msg,row);
 f.onsubmit=async e=>{e.preventDefault();ok.disabled=true;const r=await onOk(ins);
@@ -83,6 +90,7 @@ let found=search(qw,'exact');
 if(found.length)found=[...new Set([...found,...search(qw,'compact')])];
 else found=search(qw,'prefix');
 if(!found.length&&qw.length){const v=vocab(),fixed=qw.map(x=>snap(x,v));if(fixed.some((x,n)=>x!==qw[n]))found=search(fixed,'prefix')}
+if(/^\d{8,14}$/.test(q)){const m=byCode(q);if(m&&!found.includes(m))found=[m,...found]}
 let any=false;
 S.cats.filter(c=>q||cat==='All'||c===cat).forEach(c=>{
 const its=found.filter(i=>i.c===c);
@@ -114,23 +122,27 @@ missingBtn.title='Show products missing a wholesale or retail price';
 missingBtn.onclick=()=>{missingOnly=!missingOnly;draw()};
 
 /* ---------- add / edit forms ---------- */
-function prodDlg(it){
-if(!S.cats.length){toast('Please add a category first');return catDlg()}
-const isNew=!it;
+const SUGGEST=['Furniture']; // always offered in "Add product", even if the category doesn't exist yet (it gets created on save)
+function prodDlg(it,pre){
+const isNew=!it,src=it||pre||{};
+const cats=[...S.cats,...SUGGEST.filter(x=>!S.cats.some(c=>c.toLowerCase()===x.toLowerCase()))];
 dlg(isNew?'Add product':'Edit product',[
-{k:'n',l:'Name',v:it&&it.n,ph:'e.g. Nescafe Classic 25g'},
-{k:'c',l:'Category',opts:S.cats,v:it?it.c:(cat!=='All'?cat:S.cats[0])},
+{k:'n',l:'Name',v:src.n,ph:'e.g. Nescafe Classic 25g'},
+{k:'c',l:'Category',opts:cats,v:it?it.c:(cat!=='All'?cat:cats[0])},
 {k:'w',l:'Wholesale (per pack/box)',v:it&&it.w,ph:'e.g. 120',im:'decimal'},
 {k:'r',l:'Retail (per piece)',v:it&&it.r,ph:'e.g. 6',im:'decimal'},
+{k:'b',l:'Barcode (optional, use commas for more than one)',v:it?bcs(it).join(', '):(pre&&pre.b)||'',ph:'Scan or type the number',scan:inp=>scan(code=>addCode(inp,code))},
 {k:'t',l:'Note (optional)',v:it&&it.t}],isNew?'Add product':'Save',I=>{
 const n=cleanName(I.n.value);if(!n)return 'Please enter a product name.';
-const c=I.c.value,w=num(I.w.value),r=num(I.r.value);
+const c=I.c.value,w=num(I.w.value),r=num(I.r.value),bl=parseCodes(I.b.value);
 if(Number.isNaN(w)||Number.isNaN(r))return 'Enter a valid price (numbers only).';
 if([w,r].some(x=>typeof x==='number'&&x<0))return 'Prices can’t be negative.';
 if(S.items.some(x=>x!==it&&x.c===c&&cleanName(x.n).toLowerCase()===n.toLowerCase()))return 'This product already exists in this category.';
-const v={c,n,w,r,t:cleanName(I.t.value)};
-if(isNew){S.items.unshift(v);if(cat!=='All')cat=c}else Object.assign(it,v);
-mark();draw();toast(isNew?'Product added':'Product updated')})}
+for(const k of bl){const o=S.items.find(x=>x!==it&&bcs(x).some(y=>bc(y)===bc(k)));if(o)return 'Barcode '+k+' is already used by “'+o.n+'”.'}
+const v={c,n,w,r,t:cleanName(I.t.value)};if(bl.length)v.b=bl;
+if(!S.cats.includes(c))S.cats.push(c);
+if(isNew){S.items.unshift(v);if(cat!=='All')cat=c}else{Object.assign(it,v);if(!bl.length)delete it.b}
+mark();draw();toast(isNew?'Product added':'Product updated');if(isNew&&pre&&pre.done)pre.done(v)})}
 function catDlg(old){
 dlg(old?'Rename category':'Add category',[{k:'n',l:'Category name',v:old,ph:'e.g. Drinks'}],old?'Save':'Add category',I=>{
 if(!I.n.value.trim())return 'Please enter a category name.';
@@ -196,38 +208,56 @@ const c=cfgGet();if(!c){connect();return}
 try{S=await ghGet(c);last=sig(S);st=''}catch(e){st='Couldn’t load ('+e.message+')'}
 edit=true;draw();adm()})}
 
-/* ---------- load + refresh ---------- */
-function apply(d){if(!d||!Array.isArray(d.items)||!Array.isArray(d.cats)||edit||dirty||dg.open)return;
-const s=sig(d);if(s===last)return;last=s;S=d;draw()}
-async function boot(){
-if(!last){try{apply(await(await fetch('data.json',{cache:'no-cache'})).json())}catch(e){if(!last)$('list').replaceChildren(el('div','empty','Couldn’t load the price list. Please try refreshing the page.'))}}
-if(rp){try{const r=await fetch('https://api.github.com/repos/'+rp+'/contents/data.json',{headers:{Accept:'application/vnd.github.raw+json',...(etag?{'If-None-Match':etag}:{})}});
-if(r.ok){etag=r.headers.get('ETag');apply(await r.json())}}catch(e){}}}
-let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>draw(1),100)};
-
-/* ---------- voice search ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('mic'),PH=$('q').placeholder;
-const lev=(a,b)=>{const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
-const vocab=()=>{const v=new Set();S.items.forEach(i=>words(i.n+' '+(i.t||'')+' '+i.c).forEach(w=>v.add(w)));S.cats.forEach(c=>words(c).forEach(w=>v.add(w)));return v};
-const ky=w=>w.replace(/ph/g,'f').replace(/ck/g,'k').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
-const snap=(w,v)=>{if(v.has(w)||w.length<3||/\d/.test(w))return w;const lim=w.length<=4?1:2,kw=ky(w);let b=w,bd=lim+1;v.forEach(x=>{if(Math.abs(x.length-w.length)>lim)return;const d=Math.min(lev(w,x),lev(kw,ky(x)));if(d<bd){bd=d;b=x}});return b};
-const pick=(alts,v)=>{let best=[],bs=-1;alts.forEach((t,k)=>{const w=words(t),n=w.filter(x=>v.has(x)).length,s=w.length?n/w.length*100+n-k*.5:-1;if(s>bs){bs=s;best=w}});return best.map(w=>snap(w,v)).join(' ')};
-let rec=null;
-function voice(){
-if(rec){try{rec.stop()}catch(e){}return}
-const r=new SR();rec=r;r.lang='en-PH';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
-r.onstart=()=>{$('q').value='';draw(1);mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');$('q').placeholder='Listening…'};
-r.onresult=e=>{const res=e.results[e.results.length-1];
-if(res.isFinal){const alts=Array.from(res).map(a=>a.transcript);$('q').value=pick(alts,vocab())||alts[0].trim()}
-else $('q').value=res[0].transcript;
-draw(1)};
-r.onerror=e=>{const m={'not-allowed':'Microphone access is blocked. Please allow it in your browser settings.','service-not-allowed':'Microphone access is blocked. Please allow it in your browser settings.','no-speech':'I didn’t hear anything. Tap the mic and try again.','audio-capture':'No microphone found.','network':'Voice search needs an internet connection.'}[e.error];if(m)toast(m)};
-r.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Search by voice');$('q').placeholder=PH};
-try{r.start()}catch(e){rec=null}}
-if(SR)mic.onclick=voice;else mic.hidden=true;
-let taps=0,tapT;
-$('ttl').onclick=()=>{if(edit||dg.open)return;taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);if(taps>=10){taps=0;clearTimeout(tapT);login()}};
-setInterval(()=>{if(!edit&&!dg.open&&!document.hidden)boot()},60000);
-addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-boot();
+/* ---------- barcode scan ---------- */
+const sc=$('sc'),scn=$('scn'),FMT=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf'];
+let stream=null,scanId=0,zxP=null;
+function stopCam(){scanId++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=sc.querySelector('video');if(v)v.srcObject=null}
+sc.addEventListener('close',stopCam);
+sc.onclick=e=>{if(e.target===sc)sc.close()};
+const loadZX=()=>window.ZXing?Promise.resolve():(zxP=zxP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=ok;s.onerror=()=>{zxP=null;no(new Error('zxing'))};document.head.append(s)}));
+// Native BarcodeDetector (Chrome/Android) when available; otherwise ZXing is loaded on demand (iPhone Safari, Firefox).
+async function detector(){
+if('BarcodeDetector' in window){try{const sup=await BarcodeDetector.getSupportedFormats(),f=FMT.filter(x=>sup.includes(x));
+if(f.length){const d=new BarcodeDetector({formats:f});return async v=>{const r=await d.detect(v);return r.length?r[0].rawValue:null}}}catch(e){}}
+await loadZX();
+const Z=window.ZXing,F=Z.BarcodeFormat,h=new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.ITF]],[Z.DecodeHintType.TRY_HARDER,true]]);
+const rd=new Z.MultiFormatReader(),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+return async v=>{const w=v.videoWidth,ht=v.videoHeight;if(!w)return null;cv.width=w;cv.height=ht;cx.drawImage(v,0,0,w,ht);
+try{return rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv))),h).getText()}catch(e){return null}}}
+// Name lookup for a barcode from the free Open Food Facts database (mostly packaged food/drinks/toiletries).
+async function online(code){
+const k=bc(code);if(!/^\d{8,14}$/.test(k))return '';
+const ac=new AbortController(),t=setTimeout(()=>ac.abort(),7000);
+try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+k+'.json?fields=product_name,brands,quantity',{signal:ac.signal});
+if(!r.ok)return '';const j=await r.json();if(j.status!==1||!j.product)return '';
+const p=j.product,nm=(p.product_name||'').trim(),br=(p.brands||'').split(',')[0].trim();
+return [br&&nm.toLowerCase().includes(br.toLowerCase())?'':br,nm,p.quantity].filter(Boolean).join(' ').replace(/\s+/g,' ').trim()}
+catch(e){return ''}finally{clearTimeout(t)}}
+// Which products in the price list look like the online name?
+function match(g){const gw=words(g).filter(w=>w.length>2);if(!gw.length)return [];
+return S.items.map(i=>{const iw=words(i.n+' '+(i.t||'')+' '+(i.a||''));
+return {i,s:gw.filter(w=>iw.some(x=>x===w||(w.length>3&&x.length>3&&(x.startsWith(w)||w.startsWith(x))))).length}})
+.filter(z=>z.s).sort((a,b)=>b.s-a.s).slice(0,5).map(z=>z.i)}
+const candBtn=(i,fn)=>{const b=el('button','cand');b.type='button';b.append(el('span','n',i.n),el('small',0,i.c+(i.t?' · '+i.t:'')));b.onclick=fn;return b};
+function pcard(i){const c=el('article','card'),t=el('div');t.append(el('div','n',i.n),el('div','nt',i.c+(i.t?' · '+i.t:'')));
+const p=el('div','pp');p.append(price('w','Wholesale',i.w),price('r','Retail',i.r));c.append(t,p);return c}
+function linkIt(i,code,done){const l=bcs(i);if(!l.some(x=>bc(x)===bc(code)))l.push(code);i.b=l;mark();draw(1);done(i,0,1)}
+function picker(code,box,done){
+box.replaceChildren();const inp=el('input'),ls=el('div','scr');inp.type='search';inp.placeholder='Type the product name…';inp.autocomplete='off';inp.setAttribute('aria-label','Search products');
+inp.oninput=()=>{const t=words(inp.value);ls.replaceChildren();if(!t.length)return;
+const r=S.items.filter(i=>hit(i,i.c,t,'prefix')).slice(0,8);
+if(!r.length)ls.append(el('p',0,'No match. Try another word.'));
+r.forEach(i=>ls.append(candBtn(i,()=>linkIt(i,code,done))))};
+box.append(el('p',0,'Search the product, then tap it to save barcode '+code+' to it.'),inp,ls);inp.focus()}
+function lookup(code,out,msg,again){
+out.replaceChildren();
+const nx=el('button','btn','Scan next');nx.type='button';nx.onclick=again;
+const show=(i,maybe,saved)=>{msg.textContent=(saved?'Saved, next scan will find it':maybe?'Possible match':'Found')+' · '+code;out.replaceChildren(pcard(i),nx)};
+const it=byCode(code);if(it){show(it);return}
+msg.textContent='Not in the list yet · '+code;
+const box=el('div','scr'),info=el('p',0,'Looking it up online…');box.append(info);out.append(box,nx);
+online(code).then(g=>{if(!box.isConnected)return;
+info.textContent=g?'Online database says: “'+g+'”':'Couldn’t identify it online (not in the database, or no internet).';
+const cs=g?match(g):[];
+if(cs.length){box.append(el('p',0,edit?'Tap the right product to save this barcode to it:':'Possible matches:'));cs.forEach(i=>box.append(candBtn(i,()=>edit?linkIt(i,code,show):show(i,1))))}
   

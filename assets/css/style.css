@@ -61,4 +61,18 @@ dialog input:focus,dialog select:focus{border-color:var(--ac);outline:0}
 .mic.on{background:var(--er);color:#fff;animation:pl 1.2s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 8px #b3261e33}}
 @media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
-   
+
+/* ---------- barcode scan ---------- */
+.scn{right:50px}.mic[hidden]+.scn{right:6px}
+.sw #q{padding-right:100px}.sw:has(.mic[hidden]) #q{padding-right:52px}
+#sc{padding:14px}
+.scw{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.scw video{width:100%;height:100%;object-fit:cover;display:block}
+.scw::after{content:"";position:absolute;left:10%;right:10%;top:34%;bottom:34%;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 999px #0005;pointer-events:none}
+.scm{margin:10px 0 8px}
+.scf{display:flex;gap:8px}#sc .scf input{margin:0;width:auto;flex:1;min-width:0}
+.scr{display:grid;gap:10px;margin:10px 0}.scr:empty{margin:0}.scr p{margin:0}
+.cand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 12px;text-align:left;font:inherit;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);cursor:pointer}
+.cand small{font-size:12px;color:var(--mu)}
+.brow{display:flex;gap:8px;margin-top:4px}.brow input{margin-top:0;flex:1;min-width:0}.brow .btn{flex:none}
+      

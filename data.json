@@ -18,11 +18,12 @@
   "Alak",
   "Frozen",
   "Delata",
-  "Hair Product"
+  "Hair Product",
+  "Furniture"
  ],
  "items": [
   {
-   "c": "Tinapay at Snacks",
+   "c": "Furniture",
    "n": "fiesta gas",
    "w": null,
    "r": 100,

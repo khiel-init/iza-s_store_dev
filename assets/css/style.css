@@ -75,20 +75,22 @@ dialog input:focus,dialog select:focus{border-color:var(--ac);outline:0}
 .brow{display:flex;gap:8px;margin-top:4px}.brow input{margin-top:0;flex:1;min-width:0}.brow .btn{flex:none}
 
 /* ---------- responsive / no-overlap fixes ---------- */
-/* Header decoration now lives in its own reserved column, so it never sits under text or buttons */
-.hin::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:-28px;height:150px;right:calc(var(--pr) - 30px);width:291px;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20330%20170'%20fill='none'%3E%3Cpath%20d='M28%2092C24%2066%2054%2048%2084%2054C109%2059%20132%2050%20148%2070C162%2090%20142%20124%20112%20134C82%20144%2034%20126%2028%2092Z'%20fill='%23a8e6c8'%20fill-opacity='.38'/%3E%3Cpath%20d='M16%20104C10%2064%2062%2038%2096%2042C132%2046%20164%2070%20154%20106'%20stroke='%23d6f5e6'%20stroke-opacity='.75'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3Ccircle%20cx='50'%20cy='152'%20r='7'%20stroke='%23d6f5e6'%20stroke-opacity='.8'%20stroke-width='2'/%3E%3Ccircle%20cx='178'%20cy='140'%20r='8'%20stroke='%23d6f5e6'%20stroke-opacity='.8'%20stroke-width='2'/%3E%3Cpath%20d='M196%2050C200%2022%20240%2012%20270%2024C300%2036%20306%2070%20284%2090C264%20108%20224%20104%20208%2086C196%2072%20194%2062%20196%2050Z'%20fill='%23f4b878'%20fill-opacity='.85'/%3E%3Cpath%20d='M186%2070C184%20106%20238%20124%20278%20106C298%2097%20314%2070%20304%2044'%20stroke='%23ffd9a8'%20stroke-opacity='.9'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3Ccircle%20cx='174'%20cy='26'%20r='7'%20stroke='%23ffd9a8'%20stroke-opacity='.85'%20stroke-width='2'/%3E%3Cellipse%20cx='320'%20cy='16'%20rx='5'%20ry='7'%20fill='%23ffd9a8'%20fill-opacity='.8'%20transform='rotate%2825%20320%2016%29'/%3E%3C/svg%3E") no-repeat right top/contain}
-.hin{padding-right:calc(var(--pr) + 275px)}
+/* Fluid header art: one variable (--dw) sizes the art with clamp(), and the same variable
+   reserves room for it in the text column, so art and text scale together and never collide. */
+.hin{--dw:clamp(190px,14vw + 130px,291px);--bleed:30px;padding-right:calc(var(--pr) + var(--dw) - var(--bleed) + 8px)}
+.hin::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:var(--dw);height:calc(var(--dw)*.5155);top:calc(var(--dw)*-.096);right:calc(var(--pr) - var(--bleed));background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20330%20170'%20fill='none'%3E%3Cpath%20d='M28%2092C24%2066%2054%2048%2084%2054C109%2059%20132%2050%20148%2070C162%2090%20142%20124%20112%20134C82%20144%2034%20126%2028%2092Z'%20fill='%23a8e6c8'%20fill-opacity='.38'/%3E%3Cpath%20d='M16%20104C10%2064%2062%2038%2096%2042C132%2046%20164%2070%20154%20106'%20stroke='%23d6f5e6'%20stroke-opacity='.75'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3Ccircle%20cx='50'%20cy='152'%20r='7'%20stroke='%23d6f5e6'%20stroke-opacity='.8'%20stroke-width='2'/%3E%3Ccircle%20cx='178'%20cy='140'%20r='8'%20stroke='%23d6f5e6'%20stroke-opacity='.8'%20stroke-width='2'/%3E%3Cpath%20d='M196%2050C200%2022%20240%2012%20270%2024C300%2036%20306%2070%20284%2090C264%20108%20224%20104%20208%2086C196%2072%20194%2062%20196%2050Z'%20fill='%23f4b878'%20fill-opacity='.85'/%3E%3Cpath%20d='M186%2070C184%20106%20238%20124%20278%20106C298%2097%20314%2070%20304%2044'%20stroke='%23ffd9a8'%20stroke-opacity='.9'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3Ccircle%20cx='174'%20cy='26'%20r='7'%20stroke='%23ffd9a8'%20stroke-opacity='.85'%20stroke-width='2'/%3E%3Cellipse%20cx='320'%20cy='16'%20rx='5'%20ry='7'%20fill='%23ffd9a8'%20fill-opacity='.8'%20transform='rotate%2825%20320%2016%29'/%3E%3C/svg%3E") no-repeat right top/contain}
 .hin>div:first-child{min-width:0}
 .adm:empty{display:none}
 .adm .st{min-width:0;overflow-wrap:anywhere}
 h1,#sub{overflow-wrap:anywhere}
 /* tablet: admin buttons get their own row instead of squeezing the title */
-@media(max-width:900px){.hin{grid-template-columns:minmax(0,1fr) auto;padding-right:calc(var(--pr) + 195px)}.hin::after{width:220px;height:113px;top:-8px}.adm{grid-column:1/-1}}
-/* phone: decoration shrinks to the top-right corner, text keeps clear of it */
+@media(max-width:900px){.hin{grid-template-columns:minmax(0,1fr) auto}.adm{grid-column:1/-1}}
+/* phone: art scales with the screen (130-200px), title block keeps clear of it */
 @media(max-width:600px){
-.hin{padding-right:var(--pr)}
-.hin::after{top:4px;height:90px;width:175px;right:-26px}
-.hin>div:first-child{padding-right:128px}
+.hin{--dw:clamp(130px,50vw,200px);--bleed:26px;padding-right:var(--pr)}
+.hin::after{top:4px}
+.hin>div:first-child{padding-right:calc(var(--dw) - var(--bleed) + 6px)}
+h1{font-size:clamp(21px,7.5vw,24px)}
 .hin>.hfilter{grid-column:1}
 .adm .st{flex:1 1 100%}
 }
@@ -101,4 +103,4 @@ h2{min-width:0;flex-wrap:wrap;overflow-wrap:anywhere}
 /* short landscape screens: sticky search bar must not eat the viewport */
 @media(max-height:500px){.bar{position:static}}
 /* very narrow phones */
-@media(max-width:340px){.hin::after{width:140px;height:72px;right:-24px}.hin>div:first-child{padding-right:100px}.btn{padding-left:12px;padding-right:12px}.chip{padding-left:12px;padding-right:12px}.pr b{font-size:16px}.btns{flex-wrap:wrap}}
+@media(max-width:340px){.btn{padding-left:12px;padding-right:12px}.chip{padding-left:12px;padding-right:12px}.pr b{font-size:16px}.btns{flex-wrap:wrap}}

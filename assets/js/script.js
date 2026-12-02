@@ -67,43 +67,50 @@ if(s.k==='ok'){put();return}
 const t=s.o.map(x=>mon(x));
 dlg('Pick a price',[{p:it.n+' has more than one '+pname()+' price.'},{k:'p',l:'Price',opts:t}],'Add to cart',I=>{put(s.o[t.indexOf(I.p.value)])})}
 function modeSeg(onSet){const g=el('div','seg');[['r','Retail'],['w','Wholesale']].forEach(([k,t])=>{const b=el('button','sg'+(pmode===k?' on':''),t);b.type='button';b.setAttribute('aria-pressed',String(pmode===k));b.onclick=()=>{if(pmode!==k){pmode=k;onSet()}};g.append(b)});return g}
-function cbar(){if(role!=='cashier')return;const tl=$('tools');tl.replaceChildren();tl.hidden=false;
-const n=cart.reduce((a,l)=>a+l.qty,0),{t}=calc(),b=el('button','btn pri','Cart · '+n+(n?' · '+mon(t):''));b.type='button';b.onclick=cartDlg;
-tl.append(modeSeg(()=>{cbar();draw(1)}),b);if(pmode==='w')tl.append(el('span','hint','Wholesale = per pack/box'))}
-function cartDlg(){
-if(dg.open)dg.close();dg.replaceChildren();
-const f=el('form'),sw=el('div','segw'),ln=el('div'),tot=el('div','ctot'),note=el('div','err'),lb=el('label',0,'Amount received'),inp=el('input'),chg=el('div','chg'),
-bs=el('button','btn pri','Save receipt'),bp=el('button','btn soon'),row=el('div','btns'),ns=el('button','btn','New sale'),cl=el('button','btn','Close');
-f.onsubmit=e=>e.preventDefault();
+const cbar=()=>{if(role==='cashier'&&cashUpd)cashUpd()};
+// Cashier screen: no price list. Only a scan button, the cart, and (while typing in search) matching names to add.
+let cashUpd=null;
+function cashDraw(){
+const L=$('list'),h=L.firstElementChild;
+if(cashUpd&&h&&h.classList.contains('cashcard')&&L.children.length===1){cashUpd();return}
+const c=el('article','card cashcard'),sw=el('div','segw'),sb=el('button','btn pri','Scan barcode'),rs=el('div'),ln=el('div'),tot=el('div','ctot'),note=el('div','err'),lb=el('label',0,'Amount received'),inp=el('input'),chg=el('div','chg'),
+bs=el('button','btn pri','Save receipt'),bp=el('button','btn soon'),ns=el('button','btn','New sale');
+sb.type=bs.type=bp.type=ns.type='button';
 inp.type='text';inp.inputMode='decimal';inp.placeholder='e.g. 500';inp.value=recv;lb.append(inp);
-bs.type=bp.type=ns.type=cl.type='button';
+sb.onclick=()=>$('scn').click();
 bp.setAttribute('aria-disabled','true');bp.append('Print receipt',el('span','badge','Coming soon'));bp.onclick=()=>toast('Receipt printing — coming soon');
 const updChg=()=>{const r=num(recv),{t}=calc();chg.className='chg';chg.textContent='';
 if(recv.trim()===''||typeof r!=='number'||Number.isNaN(r))return;const d=rnd(r-t);chg.textContent=d>=0?'Change: '+mon(d):'Short: '+mon(-d);if(d<0)chg.classList.add('short')};
 const upd=()=>{
-sw.replaceChildren(modeSeg(()=>{upd();cbar();draw(1)}));
+sw.replaceChildren(modeSeg(upd));
+const qs=$('q').value.trim(),qw=words(qs);rs.replaceChildren();
+if(qw.length){let f=rank(qw).slice(0,8);if(/^\d{8,14}$/.test(qs)){const m=byCode(qs);if(m&&!f.includes(m))f=[m,...f]}
+if(!f.length)rs.append(el('div','empty sm','No match for “'+qs+'”.'));
+f.forEach(it=>{const r=el('div','ci'),a=el('div','cr'),n=el('div'),b=el('button','btn pri','+ Add');b.type='button';
+if(pst(it).k==='none'){b.disabled=true;b.textContent='No price'}
+b.onclick=()=>{addCart(it);$('q').value='';upd()};
+n.append(el('div','n',it.n));if(it.t)n.append(el('div','nt',it.t));a.append(n,b);r.append(a);rs.append(r)})}
 const {rows,t,bad}=calc();ln.replaceChildren();
-if(!rows.length)ln.append(el('div','empty sm','Cart is empty. Tap “+ Add” on a product or scan its barcode.'));
+if(!rows.length)ln.append(el('div','empty sm','Cart is empty. Scan a barcode or search a product name.'));
 rows.forEach(({l,s})=>{const r=el('div','ci'),a=el('div','cr'),q=el('div','qt'),m=el('button','qb','−'),p=el('button','qb','+');
 m.type=p.type='button';m.setAttribute('aria-label','Less');p.setAttribute('aria-label','More');
-m.onclick=()=>{if(--l.qty<1)cart=cart.filter(x=>x!==l);upd();cbar()};p.onclick=()=>{l.qty++;upd();cbar()};
+m.onclick=()=>{if(--l.qty<1)cart=cart.filter(x=>x!==l);upd()};p.onclick=()=>{l.qty++;upd()};
 q.append(m,el('span','qn',l.qty),p);
 a.append(el('div','n',l.ref.n));r.append(a);
 const b=el('div','cr');
 if(s.k==='ok'){const u=el('small',0,mon(s.p)+' × '+l.qty+(pmode==='w'?' · per pack/box':''));b.append(u,el('b','lt',mon(rnd(s.p*l.qty))))}
 else if(s.k==='none')b.append(el('span','cf','No '+pname()+' price'));
 else{const sel=el('select');['Pick a price…',...s.o.map(x=>mon(x))].forEach((x,i)=>{const o=el('option',0,x);o.value=i-1;sel.append(o)});
-sel.onchange=()=>{if(+sel.value>=0){(l.pk=l.pk||{})[pmode]=s.o[+sel.value];upd();cbar()}};b.append(sel)}
+sel.onchange=()=>{if(+sel.value>=0){(l.pk=l.pk||{})[pmode]=s.o[+sel.value];upd()}};b.append(sel)}
 r.append(b,q);ln.append(r)});
 tot.replaceChildren(el('span',0,'Total'),el('span',0,mon(t)));
 note.textContent=bad?'Fix or remove the flagged items to save the receipt.':'';
-bs.disabled=!rows.length||bad;ns.disabled=!rows.length&&recv==='';updChg()};
+bs.disabled=!rows.length||bad;ns.disabled=!rows.length&&recv===''&&!qs;updChg()};
 inp.oninput=()=>{recv=inp.value;updChg()};
 bs.onclick=saveReceipt;
-ns.onclick=()=>{cart=[];pmode='r';recv='';inp.value='';upd();cbar();draw(1)};
-cl.onclick=()=>dg.close();
-row.append(ns,cl);
-f.append(el('h3',0,'Cart'),sw,ln,tot,lb,chg,note,bs,bp,row);dg.append(f);upd();dg.showModal()}
+ns.onclick=()=>{cart=[];pmode='r';recv='';inp.value='';$('q').value='';upd()};
+c.append(sw,sb,rs,ln,tot,lb,chg,note,bs,bp,ns);
+L.replaceChildren(c);cashUpd=upd;upd()}
 // Receipt image: 384px wide, drawn at 2× so text is sharp. Names wrap; nothing is stored anywhere.
 function receiptCanvas(){
 const {rows,t}=calc(),r=num(recv),has=recv.trim()!==''&&typeof r==='number'&&!Number.isNaN(r);
@@ -144,7 +151,6 @@ if(edit){const a=el('div','acts'),e=el('button','mini','Edit'),d=el('button','mi
 e.onclick=()=>prodDlg(it);
 d.onclick=()=>confirmDlg('Delete “'+it.n+'”?',()=>{S.items=S.items.filter(x=>x!==it);mark();draw();toast('Product deleted')});
 a.append(e,d);c.append(a)}
-else if(role==='cashier'){const a=el('div','acts'),b=el('button','btn pri','+ Add');b.type='button';if(pst(it).k==='none'){b.disabled=true;b.textContent='No price'}b.onclick=()=>addCart(it);a.append(b);c.append(a)}
 return c}
 const words=t=>(String(t).toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
 /*SEARCH*/
@@ -171,6 +177,8 @@ out.sort((x,y)=>y[0]-x[0]);const r=out.map(x=>x[1]);r.top=out.length?out[0][0]/(
 /*END*/
 function draw(keep){
 paintTitle();
+document.body.classList.toggle('cm',role==='cashier');
+if(role==='cashier'){cashDraw();return}
 const q=$('q').value.trim().toLowerCase(),qw=words(q),L=$('list'),fr=document.createDocumentFragment();
 if(cat!=='All'&&!S.cats.includes(cat))cat='All';
 let found=(qw.length?(aiHits||rank(qw)):S.items).filter(i=>!missingOnly||missingPrice(i));
@@ -201,9 +209,9 @@ const cf=document.createDocumentFragment();
 $('chips').setAttribute('aria-label','Categories');
 $('chips').replaceChildren(cf);
 $('sub').textContent=S.items.length?S.items.length+' products in '+S.cats.length+' categories':'Wholesale and retail prices';
-const tl=$('tools');tl.replaceChildren();tl.hidden=!(edit||role==='cashier');
+const tl=$('tools');tl.replaceChildren();tl.hidden=!edit;
 if(edit){const a=el('button','btn pri','+ Add product'),b=el('button','btn','+ Add category');
-a.onclick=()=>prodDlg();b.onclick=()=>catDlg();tl.append(a,b)}else cbar()}
+a.onclick=()=>prodDlg();b.onclick=()=>catDlg();tl.append(a,b)}}
 missingBtn.title='Show products missing a wholesale or retail price';
 missingBtn.onclick=()=>{missingOnly=!missingOnly;draw()};
 
@@ -280,7 +288,7 @@ catch(e){st=why(e);toast(st,6000)}
 busy=false;adm()}
 async function done(){clearTimeout(timer);if(dirty)await flush();if(dirty){toast('Not saved yet — '+st,6000);return}edit=false;role='guest';st='';draw();adm();toast('Editing finished')}
 function adm(){const a=$('adm');a.replaceChildren();
-if(!edit){const c=el('button','btn',role==='cashier'?'Exit cashier':'Cashier');c.type='button';c.onclick=role==='cashier'?exitCashier:()=>setCashier(true);a.append(c);return}
+if(!edit){if(role==='cashier'){const c=el('button','btn','Exit cashier');c.type='button';c.onclick=exitCashier;a.append(c)}return}
 a.append(el('span','st',st||'Edit mode'));
 const d=el('button','btn pri','Done'),s=el('button','btn','⚙');d.disabled=busy;d.onclick=done;
 s.title='GitHub settings';s.setAttribute('aria-label','GitHub settings');s.onclick=connect;const ai=el('button','btn','AI');ai.title='AI search helper';ai.onclick=aiDlg;a.append(d,ai,s)}
@@ -442,11 +450,18 @@ r.onerror=e=>{const m={'not-allowed':'Microphone access is blocked. Please allow
 r.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Search by voice');$('q').placeholder=PH};
 try{r.start()}catch(e){rec=null}}
 if(SR)mic.onclick=voice;else mic.hidden=true;
-let taps=0,tapT;
-$('ttl').onclick=()=>{if(edit||dg.open)return;taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);if(taps>=10){taps=0;clearTimeout(tapT);login()}};
+let taps=0,tapT,holdT=null,holdAt=0;
+const HOLD=15000; // hold the title this long (ms) to open cashier mode
+const ttl=$('ttl'),holdEnd=()=>{clearTimeout(holdT);holdT=null};
+ttl.addEventListener('pointerdown',()=>{if(edit||dg.open||role==='cashier')return;holdAt=Date.now();holdEnd();
+holdT=setTimeout(()=>{holdT=null;holdAt=-1;taps=0;if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}setCashier(true);toast('Cashier mode')},HOLD)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>ttl.addEventListener(t,holdEnd));
+ttl.addEventListener('contextmenu',e=>e.preventDefault());
+ttl.onclick=()=>{if(holdAt&&Date.now()-holdAt>500)return;if(edit||dg.open)return;taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);if(taps>=10){taps=0;clearTimeout(tapT);login()}};
 setInterval(()=>{if(!edit&&!dg.open&&!document.hidden)boot()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty){clearTimeout(timer);flush()}});
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 if(location.hash==='#cashier'||cashierOn()){role='cashier';try{localStorage.setItem(CK,'1')}catch(e){}}
+document.body.classList.toggle('cm',role==='cashier');
 paintTitle();adm();
 boot();

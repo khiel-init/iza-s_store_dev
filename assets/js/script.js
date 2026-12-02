@@ -23,6 +23,22 @@ const byCode=code=>S.items.find(i=>bcs(i).some(b=>bc(b)===bc(code)));
 const addCode=(inp,code)=>{const l=parseCodes(inp.value);if(!l.some(x=>bc(x)===bc(code)))l.push(code);inp.value=l.join(', ')};
 function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||2200)}
 
+/* ---------- sounds: synthesised with Web Audio (no files, works offline) ---------- */
+let AC=null;
+function ac(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,ac,{passive:true})); // phones only allow sound after a tap, so unlock on the first one
+function tone(f,d,o){o=o||{};const c=ac();if(!c)return;
+const go=()=>{try{const t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'square';os.frequency.setValueAtTime(f,t);
+g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(o.v||.4,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+os.connect(g);g.connect(c.destination);os.start(t);os.stop(t+d+.03)}catch(e){}};
+c.state==='running'?go():c.resume().then(go).catch(()=>{})}
+const sfx={
+tap(){tone(1000,.07,{v:.55})},                                  // cart icon tap (loud click)
+unlock(){tone(880,.12,{type:'triangle',v:.6});tone(1320,.2,{type:'triangle',v:.6,at:.12})}, // 3rd tap: cashier mode opens
+beep(){tone(1800,.12,{v:.45})},                                  // product scanned / added
+bad(){tone(240,.14,{type:'sawtooth',v:.45});tone(180,.22,{type:'sawtooth',v:.45,at:.16})} // not found / no price
+};
+
 /* ---------- dialog helper ---------- */
 function dlg(title,fields,okTxt,onOk,danger){
 if(dg.open)dg.close();dg.replaceChildren();
@@ -45,7 +61,8 @@ const confirmDlg=(m,fn)=>dlg('Are you sure?',[{p:m}],'Delete',()=>{fn()},1);
 /* ---------- cashier mode: no password. Read + checkout only; never edits, never touches data.json or the GitHub token ---------- */
 const STORE='Aiza’s Store',CK='aiza_cashier';
 const cashierOn=()=>{try{return localStorage.getItem(CK)==='1'}catch(e){return false}};
-function paintTitle(){const t=$('ttl');t.textContent=STORE;if(role==='cashier')t.append(el('span','role','Cashier'))}
+const modeName=()=>edit?'Edit':role==='cashier'?'Cashier':'Price List';
+function paintTitle(){const t=$('ttl'),m=modeName(),b=el('span','role',m);b.dataset.m=m.toLowerCase().replace(' ','');t.textContent=STORE;t.append(b)}
 function setCashier(on){role=on?'cashier':'guest';try{on?localStorage.setItem(CK,'1'):localStorage.removeItem(CK)}catch(e){}
 if(!on){cart=[];pmode='r';recv='';try{if(location.hash==='#cashier')history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 paintTitle();draw();adm()}
@@ -61,8 +78,8 @@ function calc(){let t=0,bad=false;const rows=cart.map(l=>{const s=pst(l.ref,l.pk
 const pname=()=>pmode==='w'?'wholesale':'retail';
 function addCart(it){
 const l0=cart.find(x=>x.ref===it),s=pst(it,l0&&l0.pk);
-if(s.k==='none'){toast('No '+pname()+' price');return}
-const put=c=>{let l=cart.find(x=>x.ref===it);if(l)l.qty++;else cart.push(l={ref:it,qty:1,pk:null});if(c!=null)(l.pk=l.pk||{})[pmode]=c;cbar();toast('Added: '+it.n)};
+if(s.k==='none'){sfx.bad();toast('No '+pname()+' price');return}
+const put=c=>{let l=cart.find(x=>x.ref===it);if(l)l.qty++;else cart.push(l={ref:it,qty:1,pk:null});if(c!=null)(l.pk=l.pk||{})[pmode]=c;sfx.beep();cbar();toast('Added: '+it.n)};
 if(s.k==='ok'){put();return}
 const t=s.o.map(x=>mon(x));
 dlg('Pick a price',[{p:it.n+' has more than one '+pname()+' price.'},{k:'p',l:'Price',opts:t}],'Add to cart',I=>{put(s.o[t.indexOf(I.p.value)])})}
@@ -367,7 +384,7 @@ return null}
 const candBtn=(i,fn)=>{const b=el('button','cand');b.type='button';b.append(el('span','n',i.n),el('small',0,i.c+(i.t?' · '+i.t:'')));b.onclick=fn;return b};
 function pcard(i){const c=el('article','card'),t=el('div');t.append(el('div','n',i.n),el('div','nt',i.c+(i.t?' · '+i.t:'')));
 const p=el('div','pp');p.append(price('w','Wholesale',i.w),price('r','Retail',i.r));c.append(t,p);return c}
-function linkIt(i,code,done){const l=bcs(i);if(!l.some(x=>bc(x)===bc(code)))l.push(code);i.b=l;mark();draw(1);done(i,0,1)}
+function linkIt(i,code,done){sfx.beep();const l=bcs(i);if(!l.some(x=>bc(x)===bc(code)))l.push(code);i.b=l;mark();draw(1);done(i,0,1)}
 function picker(code,box,done){
 box.replaceChildren();const inp=el('input'),ls=el('div','scr');inp.type='search';inp.placeholder='Type the product name…';inp.autocomplete='off';inp.setAttribute('aria-label','Search products');
 inp.oninput=()=>{const t=words(inp.value);ls.replaceChildren();if(!t.length)return;
@@ -399,7 +416,8 @@ const wrap=el('div','scw'),vid=el('video'),msg=el('p','scm','Starting camera…'
 vid.setAttribute('playsinline','');vid.muted=true;wrap.append(vid);
 inp.type='text';inp.inputMode='numeric';inp.placeholder='Or type the barcode number';inp.autocomplete='off';inp.setAttribute('aria-label','Barcode number');
 go.type='button';cls.type='button';row.append(inp,go);sc.append(wrap,msg,row,out,cls);
-const found=raw=>{stopCam();const code=bc(raw);if(onCode){sc.close();onCode(code);return}lookup(code,out,msg,start)};
+const found=raw=>{stopCam();const code=bc(raw);if(onCode){sc.close();if(role!=='cashier')sfx.beep();onCode(code);return} // cashier: addCart makes the sound
+sfx[byCode(code)?'beep':'bad']();lookup(code,out,msg,start)};
 const typed=()=>{const c=bc(inp.value);if(!/^\d{6,14}$/.test(c)){toast('Enter the barcode number');return}found(c)};
 go.onclick=typed;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();typed()}};
 cls.onclick=()=>sc.close();
@@ -418,7 +436,7 @@ setTimeout(loop,150)};
 loop();
 }catch(e){if(id===scanId)msg.textContent='Couldn’t start the camera. You can type the barcode number below.'}}
 start()}
-scn.onclick=()=>role==='cashier'?scan(code=>{const it=byCode(code);it?addCart(it):toast('Barcode not in the price list')}):scan();
+scn.onclick=()=>role==='cashier'?scan(code=>{const it=byCode(code);it?addCart(it):(sfx.bad(),toast('Barcode not in the price list'))}):scan();
 
 /* ---------- load + refresh ---------- */
 function apply(d){if(!d||!Array.isArray(d.items)||!Array.isArray(d.cats)||edit||dirty||dg.open)return;
@@ -450,14 +468,15 @@ r.onerror=e=>{const m={'not-allowed':'Microphone access is blocked. Please allow
 r.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Search by voice');$('q').placeholder=PH};
 try{r.start()}catch(e){rec=null}}
 if(SR)mic.onclick=voice;else mic.hidden=true;
-let taps=0,tapT,holdT=null,holdAt=0;
-const HOLD=15000; // hold the title this long (ms) to open cashier mode
-const ttl=$('ttl'),holdEnd=()=>{clearTimeout(holdT);holdT=null};
-ttl.addEventListener('pointerdown',()=>{if(edit||dg.open||role==='cashier')return;holdAt=Date.now();holdEnd();
-holdT=setTimeout(()=>{holdT=null;holdAt=-1;taps=0;if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}setCashier(true);toast('Cashier mode')},HOLD)});
-['pointerup','pointercancel','pointerleave'].forEach(t=>ttl.addEventListener(t,holdEnd));
+/* Title: tap 10× → admin login. Cart icon: tap 3× (each tap clicks) → cashier mode. */
+let taps=0,tapT,ct=0,ctT;
+const ttl=$('ttl'),logo=$('logo');
 ttl.addEventListener('contextmenu',e=>e.preventDefault());
-ttl.onclick=()=>{if(holdAt&&Date.now()-holdAt>500)return;if(edit||dg.open)return;taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);if(taps>=10){taps=0;clearTimeout(tapT);login()}};
+ttl.onclick=()=>{if(edit||dg.open)return;taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2000);if(taps>=10){taps=0;clearTimeout(tapT);login()}};
+logo.addEventListener('contextmenu',e=>e.preventDefault());
+logo.onclick=()=>{if(edit||dg.open||role==='cashier')return;clearTimeout(ctT);
+if(++ct>=3){ct=0;if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}sfx.unlock();setCashier(true);toast('Cashier mode');return}
+sfx.tap();ctT=setTimeout(()=>ct=0,1500)};
 setInterval(()=>{if(!edit&&!dg.open&&!document.hidden)boot()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty){clearTimeout(timer);flush()}});
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
